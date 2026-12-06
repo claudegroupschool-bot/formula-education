@@ -1,4 +1,5 @@
 -- Formula Education: data, accounts and access functions.
+-- The first account registered on the site becomes the admin.
 create extension if not exists pgcrypto;
 
 create table if not exists public.docs (
@@ -74,7 +75,8 @@ begin
   if length(p_pass) < 6 then raise exception 'short_pass'; end if;
   if length(trim(coalesce(p_name,''))) < 2 then raise exception 'need_name'; end if;
   if exists (select 1 from accounts where login = l) then raise exception 'login_taken'; end if;
-  insert into accounts(login, pass, name, role) values (l, crypt(p_pass, gen_salt('bf')), trim(p_name), 'student') returning * into a;
+  insert into accounts(login, pass, name, role) values (l, crypt(p_pass, gen_salt('bf')), trim(p_name),
+    case when exists (select 1 from accounts where role = 'admin') then 'student' else 'admin' end) returning * into a;
   return jsonb_build_object('token', fe_new_session(a.id), 'id', a.id, 'role', a.role, 'name', a.name, 'login', a.login);
 end $$;
 
