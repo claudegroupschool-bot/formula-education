@@ -1,5 +1,5 @@
 // Formula Education: works like an app, keeps opened materials for weak internet.
-const V = 'fe-v1';
+const V = 'fe-v2';
 const SHELL = ['./', 'index.html', 'fe.js', 'config.js', 'vendor/supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', '_blob/a0b853b4984e9a32ce30b0038944fcf6', '_blob/f8d0e1ac134c544efc3c746aa189b615'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k !== 'fe-files').map(k => caches.delete(k)))).then(() => self.clients.claim())); });

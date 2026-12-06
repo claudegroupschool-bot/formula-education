@@ -81,7 +81,7 @@ const user = { async canEdit() { return me?.role === 'admin'; }, async id() { re
 /* ---------- header, install, accounts tab ---------- */
 let installEv = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; const b = document.getElementById('fe-inst'); if (b) b.hidden = false; });
-window.FE_hdr = () => `<button id="fe-inst" ${installEv ? '' : 'hidden'}>⤓ ${x('install')}</button><button id="fe-out" title="${esc(me?.login || '')}">${x('out')}</button>`;
+window.FE_hdr = () => `<button id="fe-inst" ${installEv ? '' : 'hidden'} title="${x('install')}">⤓<span class="lbl"> ${x('install')}</span></button><button id="fe-out" title="${esc(me?.login || '')}">${x('out')}</button>`;
 document.addEventListener('click', async e => {
   if (e.target.closest('#fe-out')) { try { await rpc('fe_logout', { tok }); } catch (_) {} localStorage.removeItem(TK); localStorage.removeItem('fe-me'); location.hash = ''; location.reload(); }
   if (e.target.closest('#fe-inst') && installEv) { installEv.prompt(); installEv = null; e.target.closest('#fe-inst').hidden = true; }

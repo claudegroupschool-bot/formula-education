@@ -178,6 +178,14 @@ td.num,th.num{text-align:right}
 @media(max-width:900px){.vwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.nav{width:100%;overflow-x:auto;flex-wrap:nowrap}.nav .btn{flex:none;padding:9px 10px}.qbar{top:112px}table{font-size:13px}.rk li{grid-template-columns:34px minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}a.card:hover{transform:none}}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}.tools button{white-space:nowrap}
+@media(max-width:600px){.top{padding:6px 12px;gap:4px 8px}.logo b{font-size:21px}.logo small{font-size:7px}
+.tools{margin-left:auto}.tools button{min-height:36px;padding:4px 10px;font-size:14px}#fe-inst .lbl{display:none}
+.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;align-items:center;scrollbar-width:none;margin:0 -4px}.nav::-webkit-scrollbar{display:none}
+.nav .btn{flex:none;min-height:38px;padding:6px 12px;font-size:15px;white-space:nowrap}
+.qbar{top:96px}h1{font-size:30px}.cover .band{gap:10px 20px}.stat{gap:20px}.stat b{font-size:24px}
+.ccard{padding:18px;min-height:0}.lhead h1{font-size:26px}.tabs{padding-top:8px}.tabs button{padding:8px 10px}
+.gate img{width:min(240px,70%)}.band{padding-inline:14px}.q{padding:14px}.q .qh{font-size:17px}}
 </style>
 </head>
 <body>
@@ -269,7 +277,7 @@ function resBox(L,kind,c,n,sent){const el=document.createElement('div');el.class
 
 /* ---------- header & routing ---------- */
 function header(){const h=location.hash.slice(1),is=p=>p===''?(h===''||h.startsWith('lesson-')||h.startsWith('course-')):h===p||h.startsWith(p+'-');const gated=!S.teacher&&(!access().any||isBlocked());const links=S.teacher?[['',t('nL')],['live',t('nG')],['rating',t('nR')],['admin',t('nA')],['import',t('nI')]]:gated?[]:[['',t('nL')],['live',t('nG')],['rating',t('nR')],['join',t('nJ')]];
-$('#top').innerHTML=`<a class="logo" href="#" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></a><nav class="nav">${links.map(([k,n])=>`<a class="btn ${is(k)||(k==='live'&&h.startsWith('play-'))?'on':''}" href="#${k}">${n}${k==='live'&&liveOn()?' <span class="dot" aria-label="live"></span>':''}</a>`).join('')}${FE_hdr()}<button id="lg" aria-label="Тіл / Язык">${lang==='kk'?'ҚАЗ · <span class="note">РУС</span>':'<span class="note">ҚАЗ</span> · РУС'}</button></nav>`;$('#lg').onclick=()=>{lang=lang==='kk'?'ru':'kk';LS.set('fe-lang',lang);document.documentElement.lang=lang==='kk'?'kk':'ru';route()}}
+$('#top').innerHTML=`<a class="logo" href="#" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></a><nav class="nav">${links.map(([k,n])=>`<a class="btn ${is(k)||(k==='live'&&h.startsWith('play-'))?'on':''}" href="#${k}">${n}${k==='live'&&liveOn()?' <span class="dot" aria-label="live"></span>':''}</a>`).join('')}</nav><div class="tools">${FE_hdr()}<button id="lg" aria-label="Тіл / Язык">${lang==='kk'?'ҚАЗ · <span class="note">РУС</span>':'<span class="note">ҚАЗ</span> · РУС'}</button></div>`;$('#lg').onclick=()=>{lang=lang==='kk'?'ru':'kk';LS.set('fe-lang',lang);document.documentElement.lang=lang==='kk'?'kk':'ru';route()}}
 function route(){const hh=location.hash.slice(1);if(SG&&!hh.startsWith('play-')){clearInterval(SG.timer);SG=null}if(QS?.active&&location.hash!=='#lesson-'+QS.lid){clearInterval(QS.timer);QS=null}header();const h=location.hash.slice(1);if(h!==route.last){scrollTo(0,0);route.last=h}document.documentElement.style.setProperty('--c','#7a1c2e');document.documentElement.style.setProperty('--f','#fff');
 if(S.nodb){main.innerHTML=`<div class="band"><p class="empty">${t('nodb')}</p></div>`;return}
 if(!S.teacher&&!S.codesLoaded){main.innerHTML=`<div class="band"><p class="empty">${S.slow?t('slow'):t('loading')}</p></div>`;return}
