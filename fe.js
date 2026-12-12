@@ -98,8 +98,120 @@ window.FE_attach = (files, pre, render) => {
   fs.forEach((f, i) => render(pre + i, f.id));
 };
 
+
+/* ---------- trial tests (UBT format) ---------- */
+const TRX = {
+  kk: { tab: 'Сынақ тест', many: 'бір немесе бірнеше жауап', on: 'Бұл сабақ — сынақ тест (ҰБТ форматы)', onH: 'Оқушылар тест файлын «Сынақ тест» бөлімінде ашады да, жауаптарды бланкке белгілейді. Баллды сервер есептейді, нәтиже рейтингке шығады. Тест файлын жоғарыдағы «Тест файлы» өрісіне қосыңыз.', key: 'Жауаптар кілті', keyH: 'Әр жолға бір сұрақ: «1 A». Бірнеше жауап: «31 ACE». Сәйкестік: «36 1B 2A 3C». Кілтті оқушылар көрмейді.', multi: 'Бірнеше жауапты сұрақтар нөмірлері', optS: 'Бір жауапты: нұсқа саны', optM: 'Бірнеше жауапты: нұсқа саны', optC: 'Сәйкестік: нұсқа саны', time: 'Уақыты (минут, 0 — шексіз)', tries: 'Әрекет саны (0 — шексіз)', sum: (n, m) => `Кілтте ${n} сұрақ, ең көбі ${m} балл.`, noKey: 'Кілт әлі енгізілмеген.',
+    qn: 'сұрақ', pts: 'балл', min: 'минут', left: 'әрекет қалды', best: 'ең жақсы нәтиже', last: 'соңғы нәтиже', start: 'Тестті бастау', again: 'Қайта тапсыру', noTries: 'Әрекет таусылды.', send: 'Жауаптарды жіберу', sure: 'Жауаптарды жіберу керек пе? Кейін өзгерту мүмкін емес.', yes: 'Иә, жіберу', no: 'Жалғастыру', answered: 'белгіленді', timeLeft: 'Қалған уақыт', timeUp: 'Уақыт бітті, жауаптар жіберілуде…', sending: 'Жіберілуде…', err: 'Жіберу сәтсіз болды. Интернетті тексеріп, қайталаңыз.', no_key: 'Мұғалім кілтті әлі енгізбеген.', no_tries: 'Әрекет таусылды.', denied: 'Рұқсат жоқ.', res: 'Нәтиже', grid: 'Сұрақтар бойынша', hint: 'Тест файлын жоғарыда ашып, жауаптарды осы бланкке белгілеңіз.', keyNeed: 'Сынақ тест үшін жауаптар кілтін енгізіңіз.', teacher: 'Әкімші ретінде тапсырсаңыз, нәтиже де сақталады.' },
+  ru: { tab: 'Пробный тест', many: 'один или несколько ответов', on: 'Этот урок — пробный тест (формат ЕНТ)', onH: 'Ученики открывают файл теста во вкладке «Пробный тест» и отмечают ответы в бланке. Баллы считает сервер, результат попадает в рейтинг. Файл теста добавьте в поле «Файл теста» выше.', key: 'Ключ ответов', keyH: 'По одному вопросу в строке: «1 A». Несколько ответов: «31 ACE». Соответствие: «36 1B 2A 3C». Ученики ключ не видят.', multi: 'Номера вопросов с несколькими ответами', optS: 'Один ответ: число вариантов', optM: 'Несколько ответов: число вариантов', optC: 'Соответствие: число вариантов', time: 'Время (минут, 0 — без ограничения)', tries: 'Число попыток (0 — без ограничения)', sum: (n, m) => `В ключе ${n} вопросов, максимум ${m} баллов.`, noKey: 'Ключ ещё не введён.',
+    qn: 'вопросов', pts: 'баллов', min: 'минут', left: 'попыток осталось', best: 'лучший результат', last: 'последний результат', start: 'Начать тест', again: 'Пройти ещё раз', noTries: 'Попытки закончились.', send: 'Отправить ответы', sure: 'Отправить ответы? Изменить их потом нельзя.', yes: 'Да, отправить', no: 'Продолжить', answered: 'отмечено', timeLeft: 'Осталось времени', timeUp: 'Время вышло, ответы отправляются…', sending: 'Отправка…', err: 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.', no_key: 'Учитель ещё не ввёл ключ.', no_tries: 'Попытки закончились.', denied: 'Нет доступа.', res: 'Результат', grid: 'По вопросам', hint: 'Откройте файл теста выше и отмечайте ответы в этом бланке.', keyNeed: 'Для пробного теста введите ключ ответов.', teacher: 'Если вы проходите тест как администратор, результат тоже сохранится.' }
+};
+const tx = k => TRX[L()][k];
+window.FE_trialTab = () => tx('tab');
+const LAT = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Д': 'D', 'Ф': 'F', 'Б': 'B' };
+const normKey = v => String(v || '').toUpperCase().replace(/[АВСЕДФБ]/g, c => LAT[c]);
+const parseRange = s => { const out = new Set(); String(s || '').split(/[,;\s]+/).forEach(p => { const m = p.match(/^(\d+)(?:-(\d+))?$/); if (m) { const a = +m[1], b = +(m[2] || m[1]); for (let i = Math.min(a, b); i <= Math.max(a, b) && i - a < 200; i++) out.add(String(i)); } }); return out; };
+function parseKey(text, multi) {
+  const k = {}, ty = {}, pairs = {};
+  String(text || '').split('\n').forEach(line => {
+    const m = normKey(line).match(/^\s*(\d{1,3})\s*[).:\-–]?\s*(.+?)\s*$/); if (!m) return;
+    const n = String(+m[1]), v = m[2];
+    if (/\d/.test(v)) { const ps = [...v.matchAll(/(\d+)\s*[-–:)]?\s*([A-H])/g)]; if (!ps.length) return; k[n] = ps.map(x => x[1] + x[2]).join(''); ty[n] = 'c'; pairs[n] = ps.length; return; }
+    const letters = v.replace(/[^A-H]/g, ''); if (!letters) return;
+    k[n] = letters; ty[n] = multi.has(n) || letters.length > 1 ? 'm' : 's';
+  });
+  return { k, ty, pairs };
+}
+const keyText = d => Object.keys(d?.k || {}).sort((a, b) => a - b).map(n => d.ty?.[n] === 'c' ? `${n} ${d.k[n].match(/\d+[A-Z]/g).join(' ')}` : `${n} ${d.k[n]}`).join('\n');
+const maxOf = ty => Object.values(ty || {}).reduce((s, t) => s + (t === 's' ? 1 : 2), 0);
+
+// teacher: settings block in the lesson form
+window.FE_trialSlot = d => `<div class="box" id="trbox"><label class="opt"><input type="checkbox" id="tron" ${d.trial ? 'checked' : ''}> <b>${tx('on')}</b></label><p class="note">${tx('onH')}</p><div id="trset" ${d.trial ? '' : 'hidden'}>
+<label class="f">${tx('key')}<small>${tx('keyH')}</small><textarea id="trkey" style="min-height:200px;font-family:ui-monospace,monospace" placeholder="1 A&#10;2 C&#10;…&#10;31 ACE&#10;…&#10;36 1B 2A 3C"></textarea></label><p class="note" id="trsum"></p>
+<div class="row"><label class="f">${tx('multi')}<input id="trmul" value="${esc(d.tMulti ?? '31-35')}"></label><label class="f">${tx('time')}<input id="trtime" type="number" min="0" value="${esc(d.tTime ?? 80)}"></label><label class="f">${tx('tries')}<input id="trtries" type="number" min="0" value="${esc(d.tTries ?? 1)}"></label></div>
+<div class="row"><label class="f">${tx('optS')}<input id="tros" type="number" min="2" max="8" value="${esc(d.tOpt?.s ?? 4)}"></label><label class="f">${tx('optM')}<input id="trom" type="number" min="2" max="8" value="${esc(d.tOpt?.m ?? 6)}"></label><label class="f">${tx('optC')}<input id="troc" type="number" min="2" max="8" value="${esc(d.tOpt?.c ?? 4)}"></label></div></div></div>`;
+window.FE_trialInit = id => {
+  const on = document.getElementById('tron'); if (!on) return { body: () => ({}), save: async () => {}, ok: () => true };
+  const ta = document.getElementById('trkey'), sum = document.getElementById('trsum'), mul = document.getElementById('trmul');
+  let loaded = false;
+  const upd = () => { const p = parseKey(ta.value, parseRange(mul.value)); const n = Object.keys(p.k).length; sum.textContent = n ? tx('sum')(n, maxOf(p.ty)) : tx('noKey'); };
+  on.onchange = () => { document.getElementById('trset').hidden = !on.checked; };
+  ta.oninput = upd; mul.oninput = upd;
+  if (id) load('tkey').then(() => { const d = cache.tkey?.get(id); if (d && !ta.value) ta.value = keyText(d); loaded = true; upd(); }).catch(() => { upd(); }); else { loaded = true; upd(); }
+  const num = (i, def) => { const v = parseInt(document.getElementById(i).value, 10); return isNaN(v) ? def : Math.max(0, v); };
+  return {
+    ok: () => !on.checked || Object.keys(parseKey(ta.value, parseRange(mul.value)).k).length > 0 || !loaded,
+    need: () => tx('keyNeed'),
+    body: () => {
+      if (!on.checked) return { trial: false };
+      const p = parseKey(ta.value, parseRange(mul.value)), ns = Object.keys(p.k).sort((a, b) => a - b);
+      return { trial: true, tMulti: mul.value.trim(), tTime: num('trtime', 80), tTries: num('trtries', 1), tOpt: { s: num('tros', 4) || 4, m: num('trom', 6) || 6, c: num('troc', 4) || 4 }, tQs: ns.map(n => ({ n, ty: p.ty[n], pairs: p.pairs[n] || 0 })), tMax: maxOf(p.ty) };
+    },
+    save: async lid => { if (!on.checked || !loaded) return; const p = parseKey(ta.value, parseRange(mul.value)); if (!Object.keys(p.k).length) return; await db.doc('tkey/' + lid).set({ k: p.k, ty: p.ty, at: Date.now() }); }
+  };
+};
+
+// student: answer sheet
+const LET = 'ABCDEFGH';
+let TR = null;
+window.FE_trialView = (L, S, render) => {
+  const pn = document.getElementById('pn'); if (!pn) return;
+  if (TR && TR.lid !== L.id) { clearInterval(TR.timer); TR = null; }
+  const r = S.me?.l?.[L.id] || {}, used = r.t?.[2] || 0, tries = +L.tTries || 0, left = tries ? Math.max(0, tries - used) : Infinity, qs = Array.isArray(L.tQs) ? L.tQs : [];
+  const max = L.tMax || r.t?.[1] || 0;
+  if (TR && TR.active) return sheet(L, S, render);
+  const grid = r.tp ? `<h3 style="margin:22px 0 8px">${tx('grid')}</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${Object.keys(r.tp).sort((a, b) => a - b).map(n => { const p = r.tp[n], q = qs.find(x => x.n === n), mx = q && q.ty !== 's' ? 2 : 1; const c = p >= mx ? 'ok' : ''; return `<span class="chip ${c}" style="${p ? '' : 'color:var(--bad);border-color:var(--bad)'}">${n}: ${p}/${mx}</span>`; }).join('')}</div>` : '';
+  pn.innerHTML = `<div class="panel"><div class="intro"><h2>${esc(tx('tab'))}: ${esc(L.title)}</h2><div class="facts"><div><b>${qs.length}</b>${tx('qn')}</div><div><b>${max}</b>${tx('pts')}</div><div><b>${+L.tTime ? L.tTime : '∞'}</b>${tx('min')}</div>${tries ? `<div><b>${left}</b>${tx('left')}</div>` : ''}${r.t ? `<div><b>${r.t[0]}/${r.t[1]}</b>${tx('best')}</div>` : ''}${r.t && r.tl !== r.t[0] ? `<div><b>${r.tl}/${r.t[1]}</b>${tx('last')}</div>` : ''}</div>
+<p class="note">${S.teacher ? tx('teacher') : tx('hint')}</p><p style="display:flex;gap:8px;flex-wrap:wrap">${!qs.length ? `<span class="empty">${tx('no_key')}</span>` : left > 0 || S.teacher ? `<button class="pri" id="trgo">${r.t ? tx('again') : tx('start')}</button>` : `<span class="empty">${tx('noTries')}</span>`}</p>${grid}</div></div>`;
+  const b = document.getElementById('trgo');
+  if (b) b.onclick = () => { const k = 'fe-tr-' + L.id; let st = null; try { st = JSON.parse(localStorage.getItem(k)); } catch (e) {} if (!st || st.n !== used) st = { n: used, at: Date.now(), ans: {} }; localStorage.setItem(k, JSON.stringify(st)); TR = { lid: L.id, active: true, st, key: k, timer: null }; sheet(L, S, render); };
+  window.FE_attach(L.qFiles, 'q', render);
+};
+function sheet(L, S, render) {
+  const pn = document.getElementById('pn'), qs = L.tQs || [], st = TR.st, ans = st.ans, opt = L.tOpt || {};
+  const save = () => localStorage.setItem(TR.key, JSON.stringify(st));
+  const btns = (n, letters, sel, attr) => letters.split('').map(c => `<button type="button" ${attr}="${n}" data-c="${c}" class="${sel.includes(c) ? 'on' : ''}" style="min-width:42px;min-height:40px;padding:0 10px;${sel.includes(c) ? 'background:var(--ink,#222);color:#fff' : ''}">${c}</button>`).join('');
+  const row = q => {
+    const v = ans[q.n] || '';
+    if (q.ty === 'c') { const L2 = LET.slice(0, opt.c || 4); return `<div style="padding:8px 0;border-bottom:1px solid var(--line,#ddd)"><b>${q.n}.</b> ${[...Array(q.pairs || 3)].map((_, i) => { const cur = (v.match(new RegExp('(?:^|[^0-9])' + (i + 1) + '([A-H])')) || [])[1] || ''; return `<div style="display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="min-width:28px">${i + 1} →</span>${btns(q.n + ':' + (i + 1), L2, cur, 'data-p')}</div>`; }).join('')}</div>`; }
+    const letters = LET.slice(0, q.ty === 'm' ? (opt.m || 6) : (opt.s || 4));
+    return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line,#ddd)"><b style="min-width:34px">${q.n}.</b>${btns(q.n, letters, v, q.ty === 'm' ? 'data-m' : 'data-s')}${q.ty === 'm' ? `<span class="note">${tx('many')}</span>` : ''}</div>`;
+  };
+  const done = () => qs.filter(q => ans[q.n]).length;
+  pn.innerHTML = `<div class="panel" style="margin-bottom:18px"><div class="qbar"><b id="trt"></b><span class="note" id="trc"></span><span style="flex:1"></span><button class="pri" id="trsend">${tx('send')}</button></div><div id="trconf" class="msg"></div><div id="trq">${qs.map(row).join('')}</div><p><button class="pri" id="trsend2">${tx('send')}</button></p></div>`;
+  const cnt = () => { document.getElementById('trc').textContent = `${done()}/${qs.length} ${tx('answered')}`; };
+  const rerow = n => { const q = qs.find(x => x.n === n); const box = document.getElementById('trq'); const i = qs.indexOf(q); box.children[i].outerHTML = row(q); wire(); cnt(); save(); };
+  const wire = () => {
+    pn.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const n = b.dataset.s; ans[n] = ans[n] === b.dataset.c ? '' : b.dataset.c; rerow(n); });
+    pn.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const n = b.dataset.m, c = b.dataset.c, v = ans[n] || ''; ans[n] = (v.includes(c) ? v.replace(c, '') : v + c).split('').sort().join(''); rerow(n); });
+    pn.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const [n, i] = b.dataset.p.split(':'), c = b.dataset.c; const m = {}; (ans[n] || '').replace(/(\d+)([A-H])/g, (_, a, l) => { m[a] = l; }); m[i] = m[i] === c ? '' : c; ans[n] = Object.keys(m).sort((a, b) => a - b).filter(k => m[k]).map(k => k + m[k]).join(''); rerow(n); });
+  };
+  wire(); cnt();
+  const send = async auto => {
+    const conf = document.getElementById('trconf');
+    if (!auto && !TR.sure) { TR.sure = true; conf.className = 'msg'; conf.innerHTML = `${tx('sure')} <button id="tryes" class="pri">${tx('yes')}</button> <button id="trno">${tx('no')}</button>`; document.getElementById('tryes').onclick = () => send(true); document.getElementById('trno').onclick = () => { TR.sure = false; conf.innerHTML = ''; }; return; }
+    clearInterval(TR.timer);
+    conf.className = 'msg ok'; conf.textContent = auto === 'time' ? tx('timeUp') : tx('sending');
+    pn.querySelectorAll('button').forEach(b => b.disabled = true);
+    try {
+      const res = await rpc('fe_trial', { tok, p_lesson: L.id, p_ans: ans });
+      S.me = S.me || { name: me?.name, codes: [], l: {} }; S.me.l = S.me.l || {}; S.me.l[L.id] = res.entry;
+      try { localStorage.setItem('fe-me', JSON.stringify(S.me)); } catch (e) {}
+      localStorage.removeItem(TR.key); TR = null; window.FE_trialView(L, S, render);
+    } catch (e) {
+      const m = String(e?.message || ''); conf.className = 'msg'; conf.textContent = ['no_key', 'no_tries', 'denied'].includes(m) ? tx(m) : tx('err');
+      pn.querySelectorAll('button').forEach(b => b.disabled = false); TR.sure = false;
+    }
+  };
+  document.getElementById('trsend').onclick = () => send(); document.getElementById('trsend2').onclick = () => send();
+  const lim = (+L.tTime || 0) * 60000, tt = document.getElementById('trt');
+  const tick = () => { if (!document.getElementById('trt')) { clearInterval(TR?.timer); return; } if (!lim) { tt.textContent = ''; return; } const ms = st.at + lim - Date.now(); if (ms <= 0) { tt.textContent = '0:00'; send('time'); return; } const m = Math.floor(ms / 60000), s2 = Math.floor(ms / 1000) % 60; tt.textContent = `${tx('timeLeft')}: ${m}:${String(s2).padStart(2, '0')}`; };
+  clearInterval(TR.timer); tick(); if (lim) TR.timer = setInterval(tick, 1000);
+  window.FE_attach(L.qFiles, 'q', render);
+}
+
 /* ---------- data ---------- */
-const PRIV = new Set(['codeText', 'gameKey']);
+const PRIV = new Set(['codeText', 'gameKey', 'tkey']);
 const cache = {}, loading = {}, cl = {}, dl = {};
 const snapC = c => ({ docs: [...(cache[c] || new Map())].map(([id, d]) => ({ id, exists: true, data: () => JSON.parse(JSON.stringify(d)) })) });
 const snapD = (c, id) => { const d = cache[c]?.get(id); return { id, exists: !!d, data: () => d ? JSON.parse(JSON.stringify(d)) : undefined }; };
