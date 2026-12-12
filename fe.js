@@ -101,58 +101,67 @@ window.FE_attach = (files, pre, render) => {
 
 /* ---------- trial tests (UBT format) ---------- */
 const TRX = {
-  kk: { tab: 'Сынақ тест', many: 'бір немесе бірнеше жауап', on: 'Бұл сабақ — сынақ тест (ҰБТ форматы)', onH: 'Оқушылар тест файлын «Сынақ тест» бөлімінде ашады да, жауаптарды бланкке белгілейді. Баллды сервер есептейді, нәтиже рейтингке шығады. Тест файлын жоғарыдағы «Тест файлы» өрісіне қосыңыз.', key: 'Жауаптар кілті', keyH: 'Әр жолға бір сұрақ: «1 A». Бірнеше жауап: «31 ACE». Сәйкестік: «36 1B 2A 3C». Кілтті оқушылар көрмейді.', multi: 'Бірнеше жауапты сұрақтар нөмірлері', optS: 'Бір жауапты: нұсқа саны', optM: 'Бірнеше жауапты: нұсқа саны', optC: 'Сәйкестік: нұсқа саны', time: 'Уақыты (минут, 0 — шексіз)', tries: 'Әрекет саны (0 — шексіз)', sum: (n, m) => `Кілтте ${n} сұрақ, ең көбі ${m} балл.`, noKey: 'Кілт әлі енгізілмеген.',
+  kk: { tab: 'Сынақ тест', match: 'Сәйкестік сұрақтары нөмірлері', many: 'бір немесе бірнеше жауап', on: 'Бұл сабақ — сынақ тест (ҰБТ форматы)', onH: 'Оқушылар тест файлын «Сынақ тест» бөлімінде ашады да, жауаптарды бланкке белгілейді. Баллды сервер есептейді, нәтиже рейтингке шығады. Тест файлын жоғарыдағы «Тест файлы» өрісіне қосыңыз.', key: 'Жауаптар кілті', keyH: 'Әр жолға бір сұрақ: «1 A». Сәйкестік: «31 I-3 II-1» (немесе «31 3 1»). Бірнеше жауап: «36 ACE». Кілтті оқушылар көрмейді.', multi: 'Бірнеше жауапты сұрақтар нөмірлері', optS: 'Бір жауапты: нұсқа саны', optM: 'Бірнеше жауапты: нұсқа саны', optC: 'Сәйкестік: нұсқа саны', time: 'Уақыты (минут, 0 — шексіз)', tries: 'Әрекет саны (0 — шексіз)', sum: (n, m) => `Кілтте ${n} сұрақ, ең көбі ${m} балл.`, noKey: 'Кілт әлі енгізілмеген.',
     qn: 'сұрақ', pts: 'балл', min: 'минут', left: 'әрекет қалды', best: 'ең жақсы нәтиже', last: 'соңғы нәтиже', start: 'Тестті бастау', again: 'Қайта тапсыру', noTries: 'Әрекет таусылды.', send: 'Жауаптарды жіберу', sure: 'Жауаптарды жіберу керек пе? Кейін өзгерту мүмкін емес.', yes: 'Иә, жіберу', no: 'Жалғастыру', answered: 'белгіленді', timeLeft: 'Қалған уақыт', timeUp: 'Уақыт бітті, жауаптар жіберілуде…', sending: 'Жіберілуде…', err: 'Жіберу сәтсіз болды. Интернетті тексеріп, қайталаңыз.', no_key: 'Мұғалім кілтті әлі енгізбеген.', no_tries: 'Әрекет таусылды.', denied: 'Рұқсат жоқ.', res: 'Нәтиже', grid: 'Сұрақтар бойынша', hint: 'Тест файлын жоғарыда ашып, жауаптарды осы бланкке белгілеңіз.', keyNeed: 'Сынақ тест үшін жауаптар кілтін енгізіңіз.', teacher: 'Әкімші ретінде тапсырсаңыз, нәтиже де сақталады.' },
-  ru: { tab: 'Пробный тест', many: 'один или несколько ответов', on: 'Этот урок — пробный тест (формат ЕНТ)', onH: 'Ученики открывают файл теста во вкладке «Пробный тест» и отмечают ответы в бланке. Баллы считает сервер, результат попадает в рейтинг. Файл теста добавьте в поле «Файл теста» выше.', key: 'Ключ ответов', keyH: 'По одному вопросу в строке: «1 A». Несколько ответов: «31 ACE». Соответствие: «36 1B 2A 3C». Ученики ключ не видят.', multi: 'Номера вопросов с несколькими ответами', optS: 'Один ответ: число вариантов', optM: 'Несколько ответов: число вариантов', optC: 'Соответствие: число вариантов', time: 'Время (минут, 0 — без ограничения)', tries: 'Число попыток (0 — без ограничения)', sum: (n, m) => `В ключе ${n} вопросов, максимум ${m} баллов.`, noKey: 'Ключ ещё не введён.',
+  ru: { tab: 'Пробный тест', match: 'Номера вопросов на соответствие', many: 'один или несколько ответов', on: 'Этот урок — пробный тест (формат ЕНТ)', onH: 'Ученики открывают файл теста во вкладке «Пробный тест» и отмечают ответы в бланке. Баллы считает сервер, результат попадает в рейтинг. Файл теста добавьте в поле «Файл теста» выше.', key: 'Ключ ответов', keyH: 'По одному вопросу в строке: «1 A». Соответствие: «31 I-3 II-1» (или «31 3 1»). Несколько ответов: «36 ACE». Ученики ключ не видят.', multi: 'Номера вопросов с несколькими ответами', optS: 'Один ответ: число вариантов', optM: 'Несколько ответов: число вариантов', optC: 'Соответствие: число вариантов', time: 'Время (минут, 0 — без ограничения)', tries: 'Число попыток (0 — без ограничения)', sum: (n, m) => `В ключе ${n} вопросов, максимум ${m} баллов.`, noKey: 'Ключ ещё не введён.',
     qn: 'вопросов', pts: 'баллов', min: 'минут', left: 'попыток осталось', best: 'лучший результат', last: 'последний результат', start: 'Начать тест', again: 'Пройти ещё раз', noTries: 'Попытки закончились.', send: 'Отправить ответы', sure: 'Отправить ответы? Изменить их потом нельзя.', yes: 'Да, отправить', no: 'Продолжить', answered: 'отмечено', timeLeft: 'Осталось времени', timeUp: 'Время вышло, ответы отправляются…', sending: 'Отправка…', err: 'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.', no_key: 'Учитель ещё не ввёл ключ.', no_tries: 'Попытки закончились.', denied: 'Нет доступа.', res: 'Результат', grid: 'По вопросам', hint: 'Откройте файл теста выше и отмечайте ответы в этом бланке.', keyNeed: 'Для пробного теста введите ключ ответов.', teacher: 'Если вы проходите тест как администратор, результат тоже сохранится.' }
 };
 const tx = k => TRX[L()][k];
 window.FE_trialTab = () => tx('tab');
-const LAT = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Д': 'D', 'Ф': 'F', 'Б': 'B' };
-const normKey = v => String(v || '').toUpperCase().replace(/[АВСЕДФБ]/g, c => LAT[c]);
+const LAT = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Д': 'D', 'Ф': 'F', 'Б': 'B', 'І': 'I', 'Ӏ': 'I' };
+const normKey = v => String(v || '').toUpperCase().replace(/[АВСЕДФБІӀ]/g, c => LAT[c]);
+const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const LET = 'ABCDEFGH';
 const parseRange = s => { const out = new Set(); String(s || '').split(/[,;\s]+/).forEach(p => { const m = p.match(/^(\d+)(?:-(\d+))?$/); if (m) { const a = +m[1], b = +(m[2] || m[1]); for (let i = Math.min(a, b); i <= Math.max(a, b) && i - a < 200; i++) out.add(String(i)); } }); return out; };
-function parseKey(text, multi) {
+function parseKey(text, multi, match) {
   const k = {}, ty = {}, pairs = {};
+  match = match || new Set();
   String(text || '').split('\n').forEach(line => {
     const m = normKey(line).match(/^\s*(\d{1,3})\s*[).:\-–]?\s*(.+?)\s*$/); if (!m) return;
     const n = String(+m[1]), v = m[2];
+    // matching in UBT style: left I, II…, right 1–4. "31 I-3 II-1" or "31 3 1"
+    if (match.has(n)) {
+      let ps = [...v.matchAll(/(IV|VI|V|I{1,3})\s*[-–:)→]?\s*(\d)/g)].map(x => [ROM.indexOf(x[1]) + 1, +x[2]]);
+      if (!ps.length) ps = [...v.replace(/[^0-9]/g, '')].map((d, i) => [i + 1, +d]);
+      ps = ps.filter(([a, b]) => a > 0 && b > 0 && b <= 8); if (!ps.length) return;
+      k[n] = ps.map(([a, b]) => a + LET[b - 1]).join(''); ty[n] = 'c'; pairs[n] = ps.length; return;
+    }
     if (/\d/.test(v)) { const ps = [...v.matchAll(/(\d+)\s*[-–:)]?\s*([A-H])/g)]; if (!ps.length) return; k[n] = ps.map(x => x[1] + x[2]).join(''); ty[n] = 'c'; pairs[n] = ps.length; return; }
     const letters = v.replace(/[^A-H]/g, ''); if (!letters) return;
     k[n] = letters; ty[n] = multi.has(n) || letters.length > 1 ? 'm' : 's';
   });
   return { k, ty, pairs };
 }
-const keyText = d => Object.keys(d?.k || {}).sort((a, b) => a - b).map(n => d.ty?.[n] === 'c' ? `${n} ${d.k[n].match(/\d+[A-Z]/g).join(' ')}` : `${n} ${d.k[n]}`).join('\n');
+const keyText = d => Object.keys(d?.k || {}).sort((a, b) => a - b).map(n => d.ty?.[n] === 'c' ? `${n} ${(d.k[n].match(/\d+[A-Z]/g) || []).map(x => ROM[+x.slice(0, -1) - 1] + '-' + (LET.indexOf(x.slice(-1)) + 1)).join(' ')}` : `${n} ${d.k[n]}`).join('\n');
 const maxOf = ty => Object.values(ty || {}).reduce((s, t) => s + (t === 's' ? 1 : 2), 0);
 
 // teacher: settings block in the lesson form
 window.FE_trialSlot = d => `<div class="box" id="trbox"><label class="opt"><input type="checkbox" id="tron" ${d.trial ? 'checked' : ''}> <b>${tx('on')}</b></label><p class="note">${tx('onH')}</p><div id="trset" ${d.trial ? '' : 'hidden'}>
-<label class="f">${tx('key')}<small>${tx('keyH')}</small><textarea id="trkey" style="min-height:200px;font-family:ui-monospace,monospace" placeholder="1 A&#10;2 C&#10;…&#10;31 ACE&#10;…&#10;36 1B 2A 3C"></textarea></label><p class="note" id="trsum"></p>
-<div class="row"><label class="f">${tx('multi')}<input id="trmul" value="${esc(d.tMulti ?? '31-35')}"></label><label class="f">${tx('time')}<input id="trtime" type="number" min="0" value="${esc(d.tTime ?? 80)}"></label><label class="f">${tx('tries')}<input id="trtries" type="number" min="0" value="${esc(d.tTries ?? 1)}"></label></div>
+<label class="f">${tx('key')}<small>${tx('keyH')}</small><textarea id="trkey" style="min-height:200px;font-family:ui-monospace,monospace" placeholder="1 A&#10;2 C&#10;…&#10;31 I-3 II-1&#10;…&#10;36 ACE"></textarea></label><p class="note" id="trsum"></p>
+<div class="row"><label class="f">${tx('match')}<input id="trmat" value="${esc(d.tMatch ?? '31-35')}"></label><label class="f">${tx('multi')}<input id="trmul" value="${esc(d.tMulti ?? '36-40')}"></label></div><div class="row"><label class="f">${tx('time')}<input id="trtime" type="number" min="0" value="${esc(d.tTime ?? 80)}"></label><label class="f">${tx('tries')}<input id="trtries" type="number" min="0" value="${esc(d.tTries ?? 1)}"></label></div>
 <div class="row"><label class="f">${tx('optS')}<input id="tros" type="number" min="2" max="8" value="${esc(d.tOpt?.s ?? 4)}"></label><label class="f">${tx('optM')}<input id="trom" type="number" min="2" max="8" value="${esc(d.tOpt?.m ?? 6)}"></label><label class="f">${tx('optC')}<input id="troc" type="number" min="2" max="8" value="${esc(d.tOpt?.c ?? 4)}"></label></div></div></div>`;
 window.FE_trialInit = id => {
   const on = document.getElementById('tron'); if (!on) return { body: () => ({}), save: async () => {}, ok: () => true };
-  const ta = document.getElementById('trkey'), sum = document.getElementById('trsum'), mul = document.getElementById('trmul');
+  const ta = document.getElementById('trkey'), sum = document.getElementById('trsum'), mul = document.getElementById('trmul'), mat = document.getElementById('trmat');
   let loaded = false;
-  const upd = () => { const p = parseKey(ta.value, parseRange(mul.value)); const n = Object.keys(p.k).length; sum.textContent = n ? tx('sum')(n, maxOf(p.ty)) : tx('noKey'); };
+  const upd = () => { const p = parseKey(ta.value, parseRange(mul.value), parseRange(mat.value)); const n = Object.keys(p.k).length; sum.textContent = n ? tx('sum')(n, maxOf(p.ty)) : tx('noKey'); };
   on.onchange = () => { document.getElementById('trset').hidden = !on.checked; };
-  ta.oninput = upd; mul.oninput = upd;
+  ta.oninput = upd; mul.oninput = upd; mat.oninput = upd;
   if (id) load('tkey').then(() => { const d = cache.tkey?.get(id); if (d && !ta.value) ta.value = keyText(d); loaded = true; upd(); }).catch(() => { upd(); }); else { loaded = true; upd(); }
   const num = (i, def) => { const v = parseInt(document.getElementById(i).value, 10); return isNaN(v) ? def : Math.max(0, v); };
   return {
-    ok: () => !on.checked || Object.keys(parseKey(ta.value, parseRange(mul.value)).k).length > 0 || !loaded,
+    ok: () => !on.checked || Object.keys(parseKey(ta.value, parseRange(mul.value), parseRange(mat.value)).k).length > 0 || !loaded,
     need: () => tx('keyNeed'),
     body: () => {
       if (!on.checked) return { trial: false };
-      const p = parseKey(ta.value, parseRange(mul.value)), ns = Object.keys(p.k).sort((a, b) => a - b);
-      return { trial: true, tMulti: mul.value.trim(), tTime: num('trtime', 80), tTries: num('trtries', 1), tOpt: { s: num('tros', 4) || 4, m: num('trom', 6) || 6, c: num('troc', 4) || 4 }, tQs: ns.map(n => ({ n, ty: p.ty[n], pairs: p.pairs[n] || 0 })), tMax: maxOf(p.ty) };
+      const p = parseKey(ta.value, parseRange(mul.value), parseRange(mat.value)), ns = Object.keys(p.k).sort((a, b) => a - b);
+      return { trial: true, tMulti: mul.value.trim(), tMatch: mat.value.trim(), tTime: num('trtime', 80), tTries: num('trtries', 1), tOpt: { s: num('tros', 4) || 4, m: num('trom', 6) || 6, c: num('troc', 4) || 4 }, tQs: ns.map(n => ({ n, ty: p.ty[n], pairs: p.pairs[n] || 0 })), tMax: maxOf(p.ty) };
     },
-    save: async lid => { if (!on.checked || !loaded) return; const p = parseKey(ta.value, parseRange(mul.value)); if (!Object.keys(p.k).length) return; await db.doc('tkey/' + lid).set({ k: p.k, ty: p.ty, at: Date.now() }); }
+    save: async lid => { if (!on.checked || !loaded) return; const p = parseKey(ta.value, parseRange(mul.value), parseRange(mat.value)); if (!Object.keys(p.k).length) return; await db.doc('tkey/' + lid).set({ k: p.k, ty: p.ty, at: Date.now() }); }
   };
 };
 
 // student: answer sheet
-const LET = 'ABCDEFGH';
 let TR = null;
 window.FE_trialView = (L, S, render) => {
   const pn = document.getElementById('pn'); if (!pn) return;
@@ -170,10 +179,10 @@ window.FE_trialView = (L, S, render) => {
 function sheet(L, S, render) {
   const pn = document.getElementById('pn'), qs = L.tQs || [], st = TR.st, ans = st.ans, opt = L.tOpt || {};
   const save = () => localStorage.setItem(TR.key, JSON.stringify(st));
-  const btns = (n, letters, sel, attr) => letters.split('').map(c => `<button type="button" ${attr}="${n}" data-c="${c}" class="${sel.includes(c) ? 'on' : ''}" style="min-width:42px;min-height:40px;padding:0 10px;${sel.includes(c) ? 'background:var(--ink,#222);color:#fff' : ''}">${c}</button>`).join('');
+  const btns = (n, letters, sel, attr, num) => letters.split('').map((c, i) => `<button type="button" ${attr}="${n}" data-c="${c}" class="${sel.includes(c) ? 'on' : ''}" style="min-width:42px;min-height:40px;padding:0 10px;${sel.includes(c) ? 'background:var(--ink,#222);color:#fff' : ''}">${num ? i + 1 : c}</button>`).join('');
   const row = q => {
     const v = ans[q.n] || '';
-    if (q.ty === 'c') { const L2 = LET.slice(0, opt.c || 4); return `<div style="padding:8px 0;border-bottom:1px solid var(--line,#ddd)"><b>${q.n}.</b> ${[...Array(q.pairs || 3)].map((_, i) => { const cur = (v.match(new RegExp('(?:^|[^0-9])' + (i + 1) + '([A-H])')) || [])[1] || ''; return `<div style="display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="min-width:28px">${i + 1} →</span>${btns(q.n + ':' + (i + 1), L2, cur, 'data-p')}</div>`; }).join('')}</div>`; }
+    if (q.ty === 'c') { const L2 = LET.slice(0, opt.c || 4); return `<div style="padding:8px 0;border-bottom:1px solid var(--line,#ddd)"><b>${q.n}.</b> ${[...Array(q.pairs || 2)].map((_, i) => { const cur = (v.match(new RegExp('(?:^|[^0-9])' + (i + 1) + '([A-H])')) || [])[1] || ''; return `<div style="display:flex;gap:6px;align-items:center;margin:6px 0;flex-wrap:wrap"><span style="min-width:34px">${ROM[i] || i + 1} →</span>${btns(q.n + ':' + (i + 1), L2, cur, 'data-p', true)}</div>`; }).join('')}</div>`; }
     const letters = LET.slice(0, q.ty === 'm' ? (opt.m || 6) : (opt.s || 4));
     return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line,#ddd)"><b style="min-width:34px">${q.n}.</b>${btns(q.n, letters, v, q.ty === 'm' ? 'data-m' : 'data-s')}${q.ty === 'm' ? `<span class="note">${tx('many')}</span>` : ''}</div>`;
   };
