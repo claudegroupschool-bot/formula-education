@@ -10,16 +10,16 @@ const X = {
   kk: { in: 'Кіру', reg: 'Тіркелу', login: 'Логин', loginH: 'латын әріптері, сандар, кемінде 3 таңба', pass: 'Құпиясөз', passH: 'кемінде 6 таңба', name: 'Аты-жөнің', go: 'Кіру', goReg: 'Тіркелу', wait: 'Күте тұрыңыз…', out: 'Шығу', install: 'Қосымшаны орнату',
     bad_login: 'Логин немесе құпиясөз қате.', bad_login_format: 'Логин тек латын әріптері мен сандардан тұрсын (кемінде 3 таңба).', short_pass: 'Құпиясөз кемінде 6 таңба болсын.', need_name: 'Аты-жөніңді жаз.', login_taken: 'Бұл логин бос емес, басқасын таңда.', net: 'Байланыс жоқ. Интернетті тексеріп, қайталаңыз.',
     hello: 'Сабақтарға кіру', helloS: 'Алғаш рет болсаң, «Тіркелу» бетінде логин мен құпиясөз ойлап тап. Құпиясөзді ұмытсаң, мұғалімге айт.',
-    acc: 'Аккаунттар', accH: 'Мұнда әкімші (мұғалім) қосасыз, оқушының ұмытқан құпиясөзін жаңартасыз. Әкімші сайттағы бәрін өңдей алады, сондықтан бұл рұқсатты тек сенімді адамдарға беріңіз.', accNew: 'Жаңа аккаунт', role: 'Рөлі', admin: 'Әкімші', student: 'Оқушы', add: 'Қосу', newPass: 'Жаңа құпиясөз', setPass: 'Құпиясөзді ауыстыру', makeAdmin: 'Әкімші ету', makeStudent: 'Оқушы ету', del: 'Жою', sure: 'Сенімдісіз бе?', done: 'Сақталды', myPass: 'Менің құпиясөзім', oldPass: 'Қазіргі құпиясөз', self_demote: 'Өзіңізді әкімшіліктен шығара алмайсыз.', denied: 'Рұқсат жоқ.', created: 'Тіркелген' },
+    acc: 'Аккаунттар', accH: 'Мұнда әкімші (мұғалім) қосасыз, оқушының ұмытқан құпиясөзін жаңартасыз. Әкімші сайттағы бәрін өңдей алады, сондықтан бұл рұқсатты тек сенімді адамдарға беріңіз.', accNew: 'Жаңа аккаунт', role: 'Рөлі', admin: 'Әкімші', student: 'Оқушы', add: 'Қосу', newPass: 'Жаңа құпиясөз', setPass: 'Құпиясөзді ауыстыру', makeAdmin: 'Әкімші ету', makeStudent: 'Оқушы ету', del: 'Жою', sure: 'Сенімдісіз бе?', done: 'Сақталды', myPass: 'Менің құпиясөзім', oldPass: 'Қазіргі құпиясөз', self_demote: 'Өзіңізді әкімшіліктен шығара алмайсыз.', denied: 'Рұқсат жоқ.', locked: 'Тым көп қате әрекет. 15 минуттан кейін қайталаңыз.', bad_code: 'Код қате.', busy: 'Қазір тіркелушілер көп. Бірнеше минуттан кейін қайталаңыз.', created: 'Тіркелген' },
   ru: { in: 'Вход', reg: 'Регистрация', login: 'Логин', loginH: 'латинские буквы и цифры, от 3 символов', pass: 'Пароль', passH: 'от 6 символов', name: 'Имя и фамилия', go: 'Войти', goReg: 'Зарегистрироваться', wait: 'Подождите…', out: 'Выйти', install: 'Установить приложение',
     bad_login: 'Неверный логин или пароль.', bad_login_format: 'Логин — только латинские буквы и цифры (от 3 символов).', short_pass: 'Пароль должен быть не короче 6 символов.', need_name: 'Впиши имя и фамилию.', login_taken: 'Этот логин занят, выбери другой.', net: 'Нет связи. Проверьте интернет и попробуйте ещё раз.',
     hello: 'Вход на уроки', helloS: 'Если ты здесь впервые, на вкладке «Регистрация» придумай логин и пароль. Если забыл пароль, скажи учителю.',
-    acc: 'Аккаунты', accH: 'Здесь вы добавляете администраторов (учителей) и меняете забытый пароль ученика. Администратор может менять на сайте всё, давайте этот доступ только тем, кому доверяете.', accNew: 'Новый аккаунт', role: 'Роль', admin: 'Администратор', student: 'Ученик', add: 'Добавить', newPass: 'Новый пароль', setPass: 'Сменить пароль', makeAdmin: 'Сделать администратором', makeStudent: 'Сделать учеником', del: 'Удалить', sure: 'Уверены?', done: 'Сохранено', myPass: 'Мой пароль', oldPass: 'Текущий пароль', self_demote: 'Нельзя снять права администратора с себя.', denied: 'Нет доступа.', created: 'Создан' }
+    acc: 'Аккаунты', accH: 'Здесь вы добавляете администраторов (учителей) и меняете забытый пароль ученика. Администратор может менять на сайте всё, давайте этот доступ только тем, кому доверяете.', accNew: 'Новый аккаунт', role: 'Роль', admin: 'Администратор', student: 'Ученик', add: 'Добавить', newPass: 'Новый пароль', setPass: 'Сменить пароль', makeAdmin: 'Сделать администратором', makeStudent: 'Сделать учеником', del: 'Удалить', sure: 'Уверены?', done: 'Сохранено', myPass: 'Мой пароль', oldPass: 'Текущий пароль', self_demote: 'Нельзя снять права администратора с себя.', denied: 'Нет доступа.', locked: 'Слишком много неверных попыток. Попробуйте через 15 минут.', bad_code: 'Неверный код.', busy: 'Сейчас много регистраций. Попробуйте через несколько минут.', created: 'Создан' }
 };
 const x = k => X[L()][k] ?? X.kk[k] ?? k;
-const errText = e => { const m = String(e?.message || e || ''); for (const k of ['bad_login_format', 'bad_login', 'short_pass', 'need_name', 'login_taken', 'self_demote', 'denied']) if (m.includes(k)) return x(k); return x('net'); };
+const errText = e => { const m = String(e?.message || e || ''); for (const k of ['bad_login_format', 'bad_login', 'short_pass', 'need_name', 'login_taken', 'self_demote', 'denied', 'locked', 'bad_code', 'busy']) if (m.includes(k)) return x(k); return x('net'); };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-async function rpc(fn, args) { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(error.message); return data; }
+async function rpc(fn, args) { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(error.message); if (data && data.error) throw new Error(data.error); return data; }
 
 /* ---------- files ---------- */
 window.FE_blob = id => String(id || '').startsWith('u/') ? `${CFG.url}/storage/v1/object/public/files/${id}` : '_blob/' + encodeURIComponent(id);
@@ -32,6 +32,28 @@ const assets = {
     if (error) throw error;
     return { id: j.path };
   }
+};
+
+// course code is checked on the server; returns true or an error text
+window.FE_redeem = async code => { try { await rpc('fe_redeem', { tok, p_code: code }); return true; } catch (e) { return errText(e); } };
+
+// pdf.js (latest, kept on the site itself)
+let pdfP = null;
+window.FE_pdf = () => pdfP || (pdfP = import(new URL('vendor/pdfjs/pdf.min.mjs', location.href).href).then(lib => { lib.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', location.href).href; return lib; }).catch(e => { pdfP = null; throw e; }));
+
+// PowerPoint and Word files are shown with Microsoft's free viewer
+window.FE_isOffice = id => /\.(pptx?|ppsx?|docx?)$/i.test(String(id || ''));
+window.FE_office = (box, id) => {
+  if (!box) return;
+  const src = new URL(FE_blob(id), location.href).href;
+  const f = document.createElement('iframe');
+  f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(src);
+  f.title = 'PowerPoint';
+  f.loading = 'lazy';
+  f.allowFullscreen = true;
+  f.setAttribute('referrerpolicy', 'no-referrer');
+  f.style.cssText = 'width:100%;aspect-ratio:16/10;min-height:320px;border:0;background:#fff;display:block';
+  box.replaceChildren(f);
 };
 
 /* ---------- data ---------- */
