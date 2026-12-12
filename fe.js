@@ -35,6 +35,21 @@ window.FE_url = id => {
   return p;
 };
 const isAdm = () => me?.role === 'admin';
+// the file itself comes encrypted with a one-time key and is opened only inside the page
+const b64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+const dataCache = new Map();
+window.FE_data = id => {
+  if (!dataCache.has(id)) { if (dataCache.size > 6) dataCache.delete(dataCache.keys().next().value); dataCache.set(id, loadData(id).catch(e => { dataCache.delete(id); throw e; })); }
+  return dataCache.get(id).then(b => { const c = b.slice(0); c.feType = b.feType; return c; });
+};
+async function loadData(id) {
+  const r = await fetch(`${CFG.url}/functions/v1/file-data`, { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, body: JSON.stringify({ token: tok, id }) });
+  if (!r.ok) throw new Error('file');
+  const key = await crypto.subtle.importKey('raw', b64(r.headers.get('x-k') || ''), 'AES-CTR', false, ['decrypt']);
+  const buf = await crypto.subtle.decrypt({ name: 'AES-CTR', counter: new Uint8Array(16), length: 64 }, key, await r.arrayBuffer());
+  buf.feType = r.headers.get('x-t') || '';
+  return buf;
+}
 // name on every page and on the video, so a photo or screenshot shows who shared it
 const wmText = () => `${me?.name || ''} · ${me?.login || ''}`.trim();
 window.FE_wm = cv => {
@@ -60,7 +75,7 @@ function protect(root) {
     v.setAttribute('controlslist', 'nodownload noremoteplayback'); v.disablePictureInPicture = true;
     v.addEventListener('contextmenu', e => e.preventDefault());
     const box = v.parentElement; if (box && !box.querySelector('.fe-wm')) { box.style.position = 'relative'; box.append(wmLayer()); }
-    FE_url(v.dataset.fe).then(u => { v.src = u; }).catch(() => {});
+    FE_data(v.dataset.fe).then(buf => { v.src = URL.createObjectURL(new Blob([buf], { type: buf.feType || 'video/mp4' })); }).catch(() => {});
   });
   root.querySelectorAll('a[data-fe-href]:not([data-fed])').forEach(a => {
     a.dataset.fed = '1';
@@ -69,6 +84,12 @@ function protect(root) {
   });
 }
 new MutationObserver(() => protect(document)).observe(document.documentElement, { childList: true, subtree: true });
+// save, print and developer-tool keys do nothing for students
+document.addEventListener('keydown', e => {
+  if (isAdm()) return;
+  const k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+  if (k === 'f12' || (c && ['s', 'p', 'u'].includes(k)) || (c && e.shiftKey && ['i', 'j', 'c'].includes(k))) { e.preventDefault(); e.stopPropagation(); }
+}, true);
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.pvp, video, .fe-wm')) e.preventDefault(); });
 const st = document.createElement('style');
 st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -98,7 +119,7 @@ window.FE_isOffice = id => /\.(pptx?|ppsx?|docx?)$/i.test(String(id || ''));
 window.FE_office = (box, id) => {
   if (!box) return;
   const f = document.createElement('iframe');
-  FE_url(id).then(src => { f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(src); }).catch(() => { box.innerHTML = '<p class="note" style="padding:20px">—</p>'; });
+  FE_url(id).then(src => { f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(src) + '&wdDownloadButton=False&wdPrint=0'; }).catch(() => { box.innerHTML = '<p class="note" style="padding:20px">—</p>'; });
   f.title = 'PowerPoint';
   f.loading = 'lazy';
   f.allowFullscreen = true;

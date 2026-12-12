@@ -15,10 +15,12 @@ Deno.serve(async (req) => {
     const fid = String(id || "");
     if (!fid || fid.length > 200 || fid.includes("..")) return json({ error: "bad_id" }, 400);
     const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
-    const { data: ok } = await sb.rpc("fe_file_ok", { tok: String(token || "") });
+    // a plain link only for admins, and for Word/PowerPoint (the Microsoft viewer needs one)
+    const office = /\.(pptx?|ppsx?|docx?)$/i.test(fid);
+    const { data: ok } = await sb.rpc(office ? "fe_file_ok" : "fe_is_admin", { tok: String(token || "") });
     if (!ok) return json({ error: "denied" }, 403);
     const path = fid.startsWith("u/") ? fid : "b/" + fid;
-    const { data, error } = await sb.storage.from("secure").createSignedUrl(path, 3600);
+    const { data, error } = await sb.storage.from("secure").createSignedUrl(path, office ? 300 : 3600);
     if (error) return json({ error: "not_found" }, 404);
     return json({ url: data.signedUrl });
   } catch (e) {
