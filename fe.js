@@ -50,8 +50,8 @@ async function loadData(id) {
   buf.feType = r.headers.get('x-t') || '';
   return buf;
 }
-// name on every page and on the video, so a photo or screenshot shows who shared it
-const wmText = () => `${me?.name || ''} · ${me?.login || ''}`.trim();
+// site mark on every page and on the video
+const wmText = () => 'formula_edu.kz';
 window.FE_wm = cv => {
   try {
     const g = cv.getContext('2d'), t = wmText(); if (!t) return;
