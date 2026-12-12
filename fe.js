@@ -56,6 +56,48 @@ window.FE_office = (box, id) => {
   box.replaceChildren(f);
 };
 
+
+// files for the Test and Homework tabs (PDF, Word, PowerPoint)
+const SLOT = {
+  kk: { q: 'Тест файлы (PDF, Word, PowerPoint)', h: 'Тапсырма файлы (PDF, Word, PowerPoint)', qH: 'Оқушылар бұл файлды «Тест» бөлімінде ашады. Жоғарыдағы онлайн тест өзгеріссіз қалады.', hH: 'Оқушылар бұл файлды «Тапсырма» бөлімінде ашады. Жоғарыдағы тапсырмалар өзгеріссіз қалады.', full: 'Толық экран', open: 'Жаңа бетте ашу', load: 'Жүктелуде…', rm: 'Алып тастау', upl: 'Жүктелуде…', ok: 'Жүктелді', err: 'Жүктеу сәтсіз болды', big: 'Файл 50 МБ-тан үлкен.', type: 'PDF, Word немесе PowerPoint файлы ғана қабылданады.' },
+  ru: { q: 'Файл теста (PDF, Word, PowerPoint)', h: 'Файл задания (PDF, Word, PowerPoint)', qH: 'Ученики откроют этот файл во вкладке «Тест». Онлайн-тест выше остаётся как есть.', hH: 'Ученики откроют этот файл во вкладке «Задание». Задания выше остаются как есть.', full: 'Во весь экран', open: 'Открыть в новой вкладке', load: 'Загрузка…', rm: 'Убрать', upl: 'Загружается…', ok: 'Загружено', err: 'Не удалось загрузить', big: 'Файл больше 50 МБ.', type: 'Принимаются только PDF, Word или PowerPoint.' }
+};
+const sx = k => SLOT[L()][k];
+const DOC_RE = /\.(pdf|pptx?|ppsx?|docx?)$/i;
+window.FE_slot = k => `<div class="f" style="font-weight:600;margin-bottom:16px">${sx(k)}<small>${sx(k + 'H')}</small><div id="efl${k}" class="chips" style="margin:8px 0"></div><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><input type="file" id="ep${k}" accept=".pdf,.doc,.docx,.ppt,.pptx,.pps,.ppsx,application/pdf" multiple><span id="eps${k}" class="note"></span></div></div>`;
+window.FE_slotInit = (k, start) => {
+  const list = Array.isArray(start) ? start.filter(f => f && f.id).map(f => ({ id: f.id, name: f.name || '' })) : [];
+  const box = document.getElementById('efl' + k), inp = document.getElementById('ep' + k), st = document.getElementById('eps' + k);
+  const ui = () => { box.innerHTML = ''; list.forEach((f, i) => { const c = document.createElement('span'); c.className = 'chip'; c.style.cssText = 'display:inline-flex;gap:6px;align-items:center'; c.append(f.name || 'PDF'); const b = document.createElement('button'); b.type = 'button'; b.textContent = '✕'; b.setAttribute('aria-label', sx('rm')); b.style.cssText = 'min-height:30px;padding:0 8px'; b.onclick = () => { list.splice(i, 1); ui(); }; c.append(b); box.append(c); }); };
+  if (box && inp) {
+    ui();
+    inp.onchange = async () => {
+      for (const file of [...inp.files]) {
+        if (!DOC_RE.test(file.name)) { st.textContent = sx('type'); continue; }
+        if (file.size > 50 * 1024 * 1024) { st.textContent = sx('big'); continue; }
+        st.textContent = sx('upl') + ' ' + file.name;
+        try { const r = await assets.upload(file); list.push({ id: r.id, name: file.name.replace(DOC_RE, '') }); st.textContent = sx('ok'); ui(); } catch (e) { st.textContent = sx('err'); }
+      }
+      inp.value = '';
+    };
+  }
+  return () => list.map(f => ({ ...f }));
+};
+window.FE_attach = (files, pre, render) => {
+  const fs = Array.isArray(files) ? files.filter(f => f && f.id) : [];
+  const pn = document.getElementById('pn');
+  if (!fs.length || !pn) return;
+  // with a file there is no need for the "no questions yet" note
+  const only = pn.querySelector(':scope > .panel > .empty');
+  if (only && only.parentElement.children.length === 1) only.parentElement.remove();
+  const d = document.createElement('div');
+  d.className = 'panel'; d.style.marginBottom = '18px';
+  d.innerHTML = fs.map((f, i) => `<div class="pdfv" id="pv${pre}${i}"><div class="pvh"><b class="pvn">${esc(f.name || 'PDF')}</b><span class="note" id="pvc${pre}${i}"></span><button data-fs="${pre}${i}">${sx('full')}</button><a class="btn" href="${esc(FE_blob(f.id))}" target="_blank" rel="noopener">${sx('open')}</a></div><div class="pvp" id="pvp${pre}${i}"><p class="note" style="padding:20px">${sx('load')}</p></div></div>`).join('');
+  pn.prepend(d);
+  d.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { const el = document.getElementById('pv' + b.dataset.fs); try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {} });
+  fs.forEach((f, i) => render(pre + i, f.id));
+};
+
 /* ---------- data ---------- */
 const PRIV = new Set(['codeText', 'gameKey']);
 const cache = {}, loading = {}, cl = {}, dl = {};
