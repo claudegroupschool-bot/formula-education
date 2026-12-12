@@ -22,7 +22,59 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 async function rpc(fn, args) { const { data, error } = await sb.rpc(fn, args); if (error) throw new Error(error.message); if (data && data.error) throw new Error(data.error); return data; }
 
 /* ---------- files ---------- */
-window.FE_blob = id => String(id || '').startsWith('u/') ? `${CFG.url}/storage/v1/object/public/files/${id}` : '_blob/' + encodeURIComponent(id);
+window.FE_blob = id => '_blob/' + encodeURIComponent(id);
+// lesson files live in a private store; a link is given only to a signed-in account and lasts one hour
+const urlCache = {};
+window.FE_url = id => {
+  const c = urlCache[id];
+  if (c && c.at > Date.now() - 50 * 60000) return c.p;
+  const p = fetch(`${CFG.url}/functions/v1/file-url`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, body: JSON.stringify({ token: tok, id }) })
+    .then(r => r.json()).then(j => { if (!j.url) throw new Error(j.error || 'file'); return j.url; })
+    .catch(e => { delete urlCache[id]; throw e; });
+  urlCache[id] = { p, at: Date.now() };
+  return p;
+};
+const isAdm = () => me?.role === 'admin';
+// name on every page and on the video, so a photo or screenshot shows who shared it
+const wmText = () => `${me?.name || ''} · ${me?.login || ''}`.trim();
+window.FE_wm = cv => {
+  try {
+    const g = cv.getContext('2d'), t = wmText(); if (!t) return;
+    const fs = Math.max(14, Math.round(cv.width / 28));
+    g.save(); g.globalAlpha = 0.13; g.fillStyle = '#7a1c2e'; g.font = `600 ${fs}px Inter, Arial, sans-serif`;
+    g.translate(cv.width / 2, cv.height / 2); g.rotate(-Math.PI / 6);
+    const w = g.measureText(t).width + fs * 3;
+    for (let y = -cv.height; y < cv.height; y += fs * 6) for (let x = -cv.width; x < cv.width; x += w) g.fillText(t, x + ((y / (fs * 6)) % 2 ? w / 2 : 0), y);
+    g.restore();
+  } catch (e) {}
+};
+function wmLayer() {
+  const d = document.createElement('div'); d.className = 'fe-wm'; d.setAttribute('aria-hidden', 'true');
+  d.textContent = Array(40).fill(wmText()).join('     ');
+  return d;
+}
+// video and "open" links get their private link here
+function protect(root) {
+  root.querySelectorAll('video[data-fe]:not([data-fed])').forEach(v => {
+    v.dataset.fed = '1';
+    v.setAttribute('controlslist', 'nodownload noremoteplayback'); v.disablePictureInPicture = true;
+    v.addEventListener('contextmenu', e => e.preventDefault());
+    const box = v.parentElement; if (box && !box.querySelector('.fe-wm')) { box.style.position = 'relative'; box.append(wmLayer()); }
+    FE_url(v.dataset.fe).then(u => { v.src = u; }).catch(() => {});
+  });
+  root.querySelectorAll('a[data-fe-href]:not([data-fed])').forEach(a => {
+    a.dataset.fed = '1';
+    if (!isAdm()) { a.remove(); return; }
+    a.addEventListener('click', e => { e.preventDefault(); const w = window.open('', '_blank'); FE_url(a.dataset.feHref).then(u => { if (w) w.location = u; }).catch(() => { if (w) w.close(); }); });
+  });
+}
+new MutationObserver(() => protect(document)).observe(document.documentElement, { childList: true, subtree: true });
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.pvp, video, .fe-wm')) e.preventDefault(); });
+const st = document.createElement('style');
+st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fe-wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff;opacity:.16;font:600 15px/3.2 Inter,Arial,sans-serif;transform:rotate(-12deg) scale(1.3);word-spacing:8px;text-shadow:0 0 2px #000;z-index:2}
+@media print{body *{display:none!important}body::after{content:'Formula Education';display:block}}`;
+document.head.append(st);
 const assets = {
   async upload(file) {
     const r = await fetch(`${CFG.url}/functions/v1/upload-url`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, body: JSON.stringify({ token: tok, name: file.name }) });
@@ -45,15 +97,15 @@ window.FE_pdf = () => pdfP || (pdfP = import(new URL('vendor/pdfjs/pdf.min.mjs',
 window.FE_isOffice = id => /\.(pptx?|ppsx?|docx?)$/i.test(String(id || ''));
 window.FE_office = (box, id) => {
   if (!box) return;
-  const src = new URL(FE_blob(id), location.href).href;
   const f = document.createElement('iframe');
-  f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(src);
+  FE_url(id).then(src => { f.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(src); }).catch(() => { box.innerHTML = '<p class="note" style="padding:20px">—</p>'; });
   f.title = 'PowerPoint';
   f.loading = 'lazy';
   f.allowFullscreen = true;
   f.setAttribute('referrerpolicy', 'no-referrer');
   f.style.cssText = 'width:100%;aspect-ratio:16/10;min-height:320px;border:0;background:#fff;display:block';
   box.replaceChildren(f);
+  box.style.position = 'relative'; box.append(wmLayer());
 };
 
 
@@ -92,7 +144,7 @@ window.FE_attach = (files, pre, render) => {
   if (only && only.parentElement.children.length === 1) only.parentElement.remove();
   const d = document.createElement('div');
   d.className = 'panel'; d.style.marginBottom = '18px';
-  d.innerHTML = fs.map((f, i) => `<div class="pdfv" id="pv${pre}${i}"><div class="pvh"><b class="pvn">${esc(f.name || 'PDF')}</b><span class="note" id="pvc${pre}${i}"></span><button data-fs="${pre}${i}">${sx('full')}</button><a class="btn" href="${esc(FE_blob(f.id))}" target="_blank" rel="noopener">${sx('open')}</a></div><div class="pvp" id="pvp${pre}${i}"><p class="note" style="padding:20px">${sx('load')}</p></div></div>`).join('');
+  d.innerHTML = fs.map((f, i) => `<div class="pdfv" id="pv${pre}${i}"><div class="pvh"><b class="pvn">${esc(f.name || 'PDF')}</b><span class="note" id="pvc${pre}${i}"></span><button data-fs="${pre}${i}">${sx('full')}</button><a class="btn" href="#" data-fe-href="${esc(f.id)}" target="_blank" rel="noopener">${sx('open')}</a></div><div class="pvp" id="pvp${pre}${i}"><p class="note" style="padding:20px">${sx('load')}</p></div></div>`).join('');
   pn.prepend(d);
   d.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { const el = document.getElementById('pv' + b.dataset.fs); try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {} });
   fs.forEach((f, i) => render(pre + i, f.id));

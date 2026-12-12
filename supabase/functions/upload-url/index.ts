@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     const ext = (String(name || "").match(/\.([a-z0-9]{1,5})$/i)?.[1] || "").toLowerCase();
     if (!OK_EXT.has(ext)) return new Response(JSON.stringify({ error: "bad_type" }), { status: 400, headers: { ...cors, "Content-Type": "application/json" } });
     const path = `u/${Date.now().toString(36)}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
-    const { data, error } = await sb.storage.from("files").createSignedUploadUrl(path);
+    const { data, error } = await sb.storage.from("secure").createSignedUploadUrl(path);
     if (error) throw error;
     return new Response(JSON.stringify({ path, token: data.token }), { headers: { ...cors, "Content-Type": "application/json" } });
   } catch (e) {
