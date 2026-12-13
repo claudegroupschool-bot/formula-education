@@ -101,7 +101,7 @@ const assets = {
     const r = await fetch(`${CFG.url}/functions/v1/upload-url`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.key, Authorization: 'Bearer ' + CFG.key }, body: JSON.stringify({ token: tok, name: file.name }) });
     const j = await r.json();
     if (!r.ok || !j.path) throw new Error(j.error || 'upload');
-    const { error } = await sb.storage.from('files').uploadToSignedUrl(j.path, j.token, file, { contentType: file.type || 'application/octet-stream' });
+    const { error } = await sb.storage.from('secure').uploadToSignedUrl(j.path, j.token, file, { contentType: file.type || 'application/octet-stream' });
     if (error) throw error;
     return { id: j.path };
   }
