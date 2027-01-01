@@ -10,10 +10,16 @@ const X = {
   kk: { in: 'Кіру', reg: 'Тіркелу', login: 'Логин', loginH: 'латын әріптері, сандар, кемінде 3 таңба', pass: 'Құпиясөз', passH: 'кемінде 6 таңба', name: 'Аты-жөнің', go: 'Кіру', goReg: 'Тіркелу', wait: 'Күте тұрыңыз…', out: 'Шығу', install: 'Қосымшаны орнату',
     bad_login: 'Логин немесе құпиясөз қате.', bad_login_format: 'Логин тек латын әріптері мен сандардан тұрсын (кемінде 3 таңба).', short_pass: 'Құпиясөз кемінде 6 таңба болсын.', need_name: 'Аты-жөніңді жаз.', login_taken: 'Бұл логин бос емес, басқасын таңда.', net: 'Байланыс жоқ. Интернетті тексеріп, қайталаңыз.',
     hello: 'Сабақтарға кіру', helloS: 'Алғаш рет болсаң, «Тіркелу» бетінде логин мен құпиясөз ойлап тап. Құпиясөзді ұмытсаң, мұғалімге айт.',
+    pBadge: 'Тіркелу — тегін', pTitle: 'Тіркел де, оқуды баста!', pSub: 'Химия мен ҰБТ-ға дайындықтың бәрі — бір қосымшада. Телефоннан да, компьютерден де.', pAll: 'Осының бәрі бір қосымшада', pCta: 'Тіркеліп, оқуды бастау', pHave: 'Аккаунтың бар ма? Кір де, оқуды жалғастыр.', pNew: 'Алғаш рет келдің бе? Тіркелу 1 минут қана.', pForgot: 'Құпиясөзді ұмытсаң, мұғалімге айт.',
+    pF: ['Видеосабақтар', 'Тесттер', 'Тапсырмалар', 'ҰБТ сұрақтары', 'Оқулықтар', 'Қатемен жұмыс', 'Қадағалаушы куратор', 'Координатор', 'Қайталауға арналған ойындар'],
+    pFs: ['кез келген уақытта көр', 'білімін бірден тексер', 'үйде бекіт', 'нақты форматта дайындал', 'конспект пен материал', 'қатені талдап үйрен', 'үлгеріміңді бақылайды', 'сұрағыңа жауап береді', 'ойнап отырып қайтала'],
     acc: 'Аккаунттар', accH: 'Мұнда әкімші (мұғалім) қосасыз, оқушының ұмытқан құпиясөзін жаңартасыз. Әкімші сайттағы бәрін өңдей алады, сондықтан бұл рұқсатты тек сенімді адамдарға беріңіз.', accNew: 'Жаңа аккаунт', role: 'Рөлі', admin: 'Әкімші', student: 'Оқушы', add: 'Қосу', newPass: 'Жаңа құпиясөз', setPass: 'Құпиясөзді ауыстыру', makeAdmin: 'Әкімші ету', makeStudent: 'Оқушы ету', del: 'Жою', sure: 'Сенімдісіз бе?', done: 'Сақталды', myPass: 'Менің құпиясөзім', oldPass: 'Қазіргі құпиясөз', self_demote: 'Өзіңізді әкімшіліктен шығара алмайсыз.', denied: 'Рұқсат жоқ.', locked: 'Тым көп қате әрекет. 15 минуттан кейін қайталаңыз.', bad_code: 'Код қате.', busy: 'Қазір тіркелушілер көп. Бірнеше минуттан кейін қайталаңыз.', created: 'Тіркелген' },
   ru: { in: 'Вход', reg: 'Регистрация', login: 'Логин', loginH: 'латинские буквы и цифры, от 3 символов', pass: 'Пароль', passH: 'от 6 символов', name: 'Имя и фамилия', go: 'Войти', goReg: 'Зарегистрироваться', wait: 'Подождите…', out: 'Выйти', install: 'Установить приложение',
     bad_login: 'Неверный логин или пароль.', bad_login_format: 'Логин — только латинские буквы и цифры (от 3 символов).', short_pass: 'Пароль должен быть не короче 6 символов.', need_name: 'Впиши имя и фамилию.', login_taken: 'Этот логин занят, выбери другой.', net: 'Нет связи. Проверьте интернет и попробуйте ещё раз.',
     hello: 'Вход на уроки', helloS: 'Если ты здесь впервые, на вкладке «Регистрация» придумай логин и пароль. Если забыл пароль, скажи учителю.',
+    pBadge: 'Регистрация — бесплатно', pTitle: 'Зарегистрируйся и начни учиться!', pSub: 'Всё для химии и подготовки к ЕНТ — в одном приложении. С телефона и с компьютера.', pAll: 'Всё это в одном приложении', pCta: 'Зарегистрироваться и начать', pHave: 'Уже есть аккаунт? Войди и продолжай учиться.', pNew: 'Впервые здесь? Регистрация займёт 1 минуту.', pForgot: 'Если забыл пароль, скажи учителю.',
+    pF: ['Видеоуроки', 'Тесты', 'Задания', 'Вопросы ЕНТ', 'Учебники', 'Работа над ошибками', 'Куратор', 'Координатор', 'Игры для повторения'],
+    pFs: ['смотри в любое время', 'проверь себя сразу', 'закрепи дома', 'готовься в формате экзамена', 'конспекты и материалы', 'разбери и не повторяй', 'следит за успехами', 'отвечает на вопросы', 'повторяй играя'],
     acc: 'Аккаунты', accH: 'Здесь вы добавляете администраторов (учителей) и меняете забытый пароль ученика. Администратор может менять на сайте всё, давайте этот доступ только тем, кому доверяете.', accNew: 'Новый аккаунт', role: 'Роль', admin: 'Администратор', student: 'Ученик', add: 'Добавить', newPass: 'Новый пароль', setPass: 'Сменить пароль', makeAdmin: 'Сделать администратором', makeStudent: 'Сделать учеником', del: 'Удалить', sure: 'Уверены?', done: 'Сохранено', myPass: 'Мой пароль', oldPass: 'Текущий пароль', self_demote: 'Нельзя снять права администратора с себя.', denied: 'Нет доступа.', locked: 'Слишком много неверных попыток. Попробуйте через 15 минут.', bad_code: 'Неверный код.', busy: 'Сейчас много регистраций. Попробуйте через несколько минут.', created: 'Создан' }
 };
 const x = k => X[L()][k] ?? X.kk[k] ?? k;
@@ -94,7 +100,32 @@ document.addEventListener('contextmenu', e => { if (e.target.closest && e.target
 const st = document.createElement('style');
 st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .fe-wm{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff;opacity:.16;font:600 15px/3.2 Inter,Arial,sans-serif;transform:rotate(-12deg) scale(1.3);word-spacing:8px;text-shadow:0 0 2px #000;z-index:2}
-@media print{body *{display:none!important}body::after{content:'Formula Education';display:block}}`;
+@media print{body *{display:none!important}body::after{content:'Formula Education';display:block}}
+.auth{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,48px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"head card" "feats card";gap:22px clamp(20px,4vw,48px);align-items:start}
+.a-head{grid-area:head;background:linear-gradient(135deg,#7a1c2e 0%,#a3293f 60%,#c2455a 100%);color:#fff;border-radius:22px 22px 0 0;padding:clamp(24px,4vw,44px) clamp(22px,4vw,44px) 8px;margin-bottom:-22px;position:relative;overflow:hidden}
+.a-head::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.a-head h1{color:#fff;font-size:clamp(30px,4.6vw,50px);margin:14px 0 12px}
+.a-head p{font-size:clamp(16px,1.6vw,19px);opacity:.92;margin:0 0 8px;max-width:34em}
+.a-badge{display:inline-flex;align-items:center;gap:6px;background:#ffd166;color:#4a1020;font-weight:800;border-radius:999px;padding:6px 14px;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);animation:aPulse 2.4s ease-in-out infinite}
+@keyframes aPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.a-feats{grid-area:feats;background:linear-gradient(180deg,#a3293f 0%,#7a1c2e 100%);color:#fff;border-radius:0 0 22px 22px;padding:22px clamp(22px,4vw,44px) clamp(22px,3vw,34px)}
+.a-feats h2{font-size:18px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;margin:6px 0 14px}
+.a-feats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.a-feats li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;transition:transform .2s,background .2s}
+.a-feats li:last-child:nth-child(odd){grid-column:1/-1}
+.a-feats li:hover{transform:translateY(-2px);background:rgba(255,255,255,.17)}
+.a-feats li b{display:block;font-size:15.5px;line-height:1.25}.a-feats li small{display:block;opacity:.78;font-size:13px;line-height:1.3}
+.ai{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.a-site{margin:18px 0 0;font-weight:700;letter-spacing:.06em;opacity:.7}
+.a-card{grid-area:card;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 50px rgba(122,28,46,.16);position:sticky;top:84px}
+.a-card img{width:min(240px,70%);height:auto;margin:0 auto 6px;display:block;background:#fff;border-radius:14px;padding:8px}
+.a-tabs{justify-content:center;margin:12px 0 6px}.a-tabs button{flex:1}
+.a-hint{text-align:center;margin:4px 0 10px}
+.a-go{width:100%;min-height:52px;font-size:17px;box-shadow:0 8px 20px rgba(122,28,46,.3)}
+.a-small{font-size:13px;margin:14px 0 0;text-align:center}
+@media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "feats";gap:16px}.a-head{border-radius:22px;margin-bottom:0;padding-bottom:22px}.a-feats{border-radius:22px}.a-card{position:static}}
+@media(max-width:480px){.a-feats ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.a-badge{animation:none}.a-feats li{transition:none}}`;
 document.head.append(st);
 const assets = {
   async upload(file) {
@@ -366,7 +397,13 @@ function authScreen(mode) {
   document.getElementById('top').innerHTML = `<a class="logo" href="#" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></a><nav class="nav"><button id="fe-lg">${lg === 'kk' ? 'ҚАЗ · <span class="note">РУС</span>' : '<span class="note">ҚАЗ</span> · РУС'}</button></nav>`;
   document.getElementById('fe-lg').onclick = () => { localStorage.setItem('fe-lang', JSON.stringify(lg === 'kk' ? 'ru' : 'kk')); authScreen(mode); };
   const reg = mode === 'reg';
-  document.getElementById('main').innerHTML = `<div class="band"><div class="gate"><img src="_blob/a0b853b4984e9a32ce30b0038944fcf6" alt="Formula Education"><h2>${x('hello')}</h2><p class="note">${x('helloS')}</p><div class="subtabs" style="justify-content:center"><button data-m="in" class="${reg ? '' : 'on'}">${x('in')}</button><button data-m="reg" class="${reg ? 'on' : ''}">${x('reg')}</button></div><form id="fe-f">${reg ? `<label class="f">${x('name')}<input id="fe-n" autocomplete="name"></label>` : ''}<label class="f">${x('login')}${reg ? `<small>${x('loginH')}</small>` : ''}<input id="fe-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">${x('pass')}${reg ? `<small>${x('passH')}</small>` : ''}<input id="fe-p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label><div class="msg" id="fe-m" aria-live="polite"></div><button class="pri" style="width:100%">${reg ? x('goReg') : x('go')}</button></form></div></div>`;
+  const ic = ['🎬', '📝', '✍️', '🎯', '📚', '🔁', '👩\u200d🏫', '🧭', '🎮'];
+  const feats = X[lg].pF.map((f, i) => `<li><span class="ai" aria-hidden="true">${ic[i]}</span><span><b>${esc(f)}</b><small>${esc(X[lg].pFs[i])}</small></span></li>`).join('');
+  document.getElementById('main').innerHTML = `<div class="auth">
+  <div class="a-head"><span class="a-badge">✨ ${x('pBadge')}</span><h1>${x('pTitle')}</h1><p>${x('pSub')}</p></div>
+  <div class="a-card"><img src="_blob/a0b853b4984e9a32ce30b0038944fcf6" alt="Formula Education"><div class="subtabs a-tabs" role="tablist"><button data-m="reg" role="tab" aria-selected="${reg}" class="${reg ? 'on' : ''}">${x('reg')}</button><button data-m="in" role="tab" aria-selected="${!reg}" class="${reg ? '' : 'on'}">${x('in')}</button></div><p class="note a-hint">${reg ? x('pNew') : x('pHave')}</p><form id="fe-f">${reg ? `<label class="f">${x('name')}<input id="fe-n" autocomplete="name"></label>` : ''}<label class="f">${x('login')}${reg ? `<small>${x('loginH')}</small>` : ''}<input id="fe-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">${x('pass')}${reg ? `<small>${x('passH')}</small>` : ''}<input id="fe-p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label><div class="msg" id="fe-m" aria-live="polite"></div><button class="pri a-go">${reg ? x('pCta') : x('go')}</button></form><p class="note a-small">${x('pForgot')}</p></div>
+  <div class="a-feats"><h2>${x('pAll')}</h2><ul>${feats}</ul><p class="a-site">formula_edu.kz</p></div>
+</div>`;
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => authScreen(b.dataset.m));
   document.getElementById('fe-f').onsubmit = async e => {
     e.preventDefault(); const m = document.getElementById('fe-m'); m.className = 'msg ok'; m.textContent = x('wait');
@@ -405,7 +442,7 @@ function startApp() {
     if (me) { localStorage.setItem('fe-acct', JSON.stringify(me)); if (me.role !== 'admin' && !localStorage.getItem('fe-name')) localStorage.setItem('fe-name', JSON.stringify(me.name)); startApp(); return; }
     localStorage.removeItem(TK);
   }
-  authScreen('in');
+  authScreen(localStorage.getItem('fe-acct') || localStorage.getItem('fe-name') ? 'in' : 'reg');
 })();
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
