@@ -154,6 +154,13 @@ st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-w
 .lp-rph{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);background:var(--soft)}.lp-rph span{font-size:34px;opacity:.6}
 .lp-form{margin-top:0;border-radius:0}.lp-hero+.lp-sec{border-radius:36px 36px 0 0;margin-top:-34px;position:relative}
 @media(max-width:860px){.lp-course,.lp-tar{grid-template-columns:1fr}.lp-tar{max-width:460px;gap:26px}.lp-rev{grid-template-columns:repeat(2,1fr)}}
+.lp-why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1040px;margin:0 auto}
+.lp-w{border-radius:26px;padding:26px 24px;color:#fff;min-height:220px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.lp-w.w0{background:linear-gradient(150deg,#7a1c2e,#b03a52)}.lp-w.w1{background:linear-gradient(150deg,#e0566d,#f08a6a)}.lp-w.w2{background:linear-gradient(150deg,#2b2530,#5a3a48)}
+.lp-we{font-size:44px;line-height:1;margin-bottom:6px}
+.lp-w h3{margin:0;font:900 clamp(19px,2vw,23px)/1.15 Inter,sans-serif;text-transform:uppercase}.lp-w p{margin:0;opacity:.92;line-height:1.45}
+.lp-w::after{content:"";position:absolute;right:-40px;bottom:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.08)}
+@media(max-width:860px){.lp-why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.lp-why{grid-template-columns:1fr}.lp-w{min-height:0}}
 @media(max-width:760px){.lp-feats li{width:calc((100% - 14px)/2);min-width:0}.lp-nav{padding-left:16px}.lp-lang{padding:6px}}
 @media(max-width:420px){.lp-feats li{padding:14px 10px}.lp-feats small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.lp-cta,.lp-feats li{transition:none}}`;
@@ -428,6 +435,7 @@ const waIco = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true
 /* landing: course, tariffs, reviews (prices to be filled by the teacher) */
 const LPX = {
   kk: {
+    wT: 'Неге оқушылар біздің курсты таңдайды', wL: [['📱', 'Бәрі бір қосымшада', 'Бейнесабақ, конспект, тест, тапсырма мен ойын бір жерде. Телефоннан да, компьютерден де ыңғайлы.'], ['🗂️', 'Нақты құрылым', 'Тақырыптар ретімен өтеді: не оқу керек, қандай тапсырма орындау керек екенін әрқашан білесің.'], ['🎯', 'ҰБТ форматындағы сынақтар', 'Сынақ тесттерін нақты ҰБТ форматында тапсырып, балыңды бірден көресің.'], ['🏆', 'Рейтинг пен мотивация', 'Әр тест пен тапсырма ұпай береді. Рейтингте басқалармен жарысып, алға шығасың.'], ['🔁', 'Қатемен жұмыс', 'Әр қате талданады, сондықтан бір қатені қайталамайсың.'], ['👩‍🏫', 'Куратор қасыңда', 'Куратор үлгеріміңді қадағалайды, координатор сұрақтарыңа жауап береді.']],
     cT: 'Негізгі курс', cS: 'Химиядан ҰБТ-ға нөлден бастап толық дайындық',
     c1: 'Курсқа не кіреді', c1L: ['Химияның барлық тақырыбы ретімен: бейнесабақ пен конспект', 'Әр сабақтан кейін тест пен тапсырма', 'ҰБТ форматындағы сынақ тесттері және рейтинг', 'Оқулықтар мен қосымша материалдар'],
     c2: 'Ай сайын не аласың', c2L: ['Жаңа сабақтар мен тапсырмалар', 'Қатемен жұмыс: әр қатені талдау', 'Куратордың үлгерімді қадағалауы', 'Қайталауға арналған ойындар'],
@@ -437,6 +445,7 @@ const LPX = {
     rT: 'Оқушыларымыздың пікірлері', rS: 'Бізбен дайындалған оқушылар не дейді', rPh: 'Пікір осында болады'
   },
   ru: {
+    wT: 'Почему ученики выбирают наш курс', wL: [['📱', 'Всё в одном приложении', 'Видеоурок, конспект, тест, задание и игра в одном месте. Удобно и с телефона, и с компьютера.'], ['🗂️', 'Чёткая структура', 'Темы идут по порядку: ты всегда знаешь, что учить и какое задание делать.'], ['🎯', 'Пробники в формате ЕНТ', 'Сдаёшь пробные тесты в реальном формате ЕНТ и сразу видишь свой балл.'], ['🏆', 'Рейтинг и мотивация', 'Каждый тест и задание дают очки. Соревнуйся с другими в рейтинге.'], ['🔁', 'Работа над ошибками', 'Каждая ошибка разбирается, поэтому ты не повторяешь её снова.'], ['👩‍🏫', 'Куратор рядом', 'Куратор следит за успеваемостью, координатор отвечает на вопросы.']],
     cT: 'Основной курс', cS: 'Полная подготовка к ЕНТ по химии с нуля',
     c1: 'Что входит в курс', c1L: ['Все темы химии по порядку: видеоурок и конспект', 'Тест и задание после каждого урока', 'Пробные тесты в формате ЕНТ и рейтинг', 'Учебники и дополнительные материалы'],
     c2: 'Что ты получаешь каждый месяц', c2L: ['Новые уроки и задания', 'Работа над ошибками: разбор каждой ошибки', 'Куратор следит за успеваемостью', 'Игры для повторения'],
@@ -458,14 +467,18 @@ function authScreen(mode, jump) {
   const ck = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e0566d"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const li = a => a.map(v => `<li>${ck}<span>${esc(v)}</span></li>`).join('');
   const extra = `<section class="lp-sec"><div class="lp-in">
+  <h2 class="lp-h2 dark">${P.wT}</h2>
+  <div class="lp-why">${P.wL.map(([e, h, d], i) => `<div class="lp-w w${i % 3}"><span class="lp-we" aria-hidden="true">${e}</span><h3>${esc(h)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+</div></section>
+<section class="lp-sec lp-alt"><div class="lp-in">
   <h2 class="lp-h2 dark">${P.cT}</h2><p class="lp-sub">${P.cS}</p>
   <div class="lp-course"><div class="lp-cc"><div class="lp-num"><b>01</b><span>${P.c1}</span></div><ul class="lp-ck">${li(P.c1L)}</ul></div><div class="lp-cc"><div class="lp-num"><b>02</b><span>${P.c2}</span></div><ul class="lp-ck">${li(P.c2L)}</ul></div></div>
 </div></section>
-<section class="lp-sec lp-alt" id="lp-tariffs"><div class="lp-in">
+<section class="lp-sec" id="lp-tariffs"><div class="lp-in">
   <h2 class="lp-h2 dark">${P.tT}</h2><p class="lp-sub">${P.tS}</p>
   <div class="lp-tar">${P.tN.map((n, i) => `<div class="lp-t${i === 1 ? ' hit' : ''}">${i === 1 ? `<span class="lp-hit">${P.tHit}</span>` : ''}<h3>${n}</h3><p class="lp-price">${P.tPrice}</p><ul class="lp-ck">${li(P.tL[i])}</ul><a class="lp-tbtn" href="https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(P.tMsg.replace('{t}', n))}" target="_blank" rel="noopener">${P.tAsk}</a></div>`).join('')}</div>
 </div></section>
-<section class="lp-sec"><div class="lp-in">
+<section class="lp-sec lp-alt"><div class="lp-in">
   <h2 class="lp-h2 dark">${P.rT}</h2><p class="lp-sub">${P.rS}</p>
   <div class="lp-rev">${[1, 2, 3, 4, 5, 6].map(i => `<div class="lp-rph" data-review="${i}"><span aria-hidden="true">💬</span><small>${P.rPh}</small></div>`).join('')}</div>
 </div></section>`;
