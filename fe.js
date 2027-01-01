@@ -118,7 +118,7 @@ st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-w
 .ai{flex:none;width:42px;height:42px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .a-site{margin:18px 0 0;font-weight:700;letter-spacing:.06em;opacity:.7}
 .a-card{grid-area:card;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);box-shadow:0 18px 50px rgba(122,28,46,.16);position:sticky;top:84px}
-.a-card img{width:min(240px,70%);height:auto;margin:0 auto 6px;display:block;background:#fff;border-radius:14px;padding:8px}
+.a-logo{display:flex;flex-direction:column;align-items:center;background:#fff;color:#7a1c2e;border-radius:16px;padding:14px 10px 12px;margin:0 auto 6px;width:min(260px,80%);line-height:1;border:1px solid var(--line)}.a-logo b{font:900 48px/1 "Playfair Display",Georgia,serif}.a-logo small{font:700 12px/1 "Playfair Display",Georgia,serif;letter-spacing:.42em;margin:6px 0 0 .42em}
 .a-tabs{justify-content:center;margin:12px 0 6px}.a-tabs button{flex:1}
 .a-hint{text-align:center;margin:4px 0 10px}
 .a-go{width:100%;min-height:52px;font-size:17px;box-shadow:0 8px 20px rgba(122,28,46,.3)}
@@ -126,7 +126,7 @@ st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-w
 .a-wa{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:14px;background:#25d366;color:#fff;text-decoration:none;box-shadow:0 6px 16px rgba(37,211,102,.3)}
 .a-wa:hover{background:#1ebe5b}.a-wa b{display:block;font-size:15px;line-height:1.2}.a-wa small{display:block;font-size:14px;opacity:.92;font-weight:600;letter-spacing:.02em}
 .a-foot{grid-area:foot;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}.a-foot p{margin:6px 0}
-.a-soc{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.a-soc a{font-weight:700;color:var(--br);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
+.a-soc{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.a-soc a{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--br);border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none}
 @media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "card" "feats" "foot";gap:16px}.a-head{border-radius:22px;margin-bottom:0;padding-bottom:22px}.a-feats{border-radius:22px}.a-card{position:static}}
 @media(max-width:480px){.a-feats ul{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.a-badge{animation:none}.a-feats li{transition:none}}`;
@@ -395,7 +395,7 @@ window.FE_adAcc = async () => {
 };
 
 /* ---------- login screen ---------- */
-const CONTACT = { wa: '77476050323', waShow: '+7 747 605 03 23', insta: '', tiktok: '' };
+const CONTACT = { wa: '77476050323', waShow: '+7 747 605 03 23', insta: 'formula_edu.kz', tiktok: 'formula_edu.kz' };
 const waIco = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>';
 function authScreen(mode) {
   const lg = L();
@@ -407,7 +407,7 @@ function authScreen(mode) {
   const feats = X[lg].pF.map((f, i) => `<li><span class="ai" aria-hidden="true">${ic[i]}</span><span><b>${esc(f)}</b><small>${esc(X[lg].pFs[i])}</small></span></li>`).join('');
   document.getElementById('main').innerHTML = `<div class="auth">
   <div class="a-head"><span class="a-badge">✨ ${x('pBadge')}</span><h1>${x('pTitle')}</h1><p>${x('pSub')}</p></div>
-  <div class="a-card"><img src="_blob/a0b853b4984e9a32ce30b0038944fcf6" alt="Formula Education"><div class="subtabs a-tabs" role="tablist"><button data-m="reg" role="tab" aria-selected="${reg}" class="${reg ? 'on' : ''}">${x('reg')}</button><button data-m="in" role="tab" aria-selected="${!reg}" class="${reg ? '' : 'on'}">${x('in')}</button></div><p class="note a-hint">${reg ? x('pNew') : x('pHave')}</p><form id="fe-f">${reg ? `<label class="f">${x('name')}<input id="fe-n" autocomplete="name"></label>` : ''}<label class="f">${x('login')}${reg ? `<small>${x('loginH')}</small>` : ''}<input id="fe-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">${x('pass')}${reg ? `<small>${x('passH')}</small>` : ''}<input id="fe-p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label><div class="msg" id="fe-m" aria-live="polite"></div><button class="pri a-go">${reg ? x('pCta') : x('go')}</button></form><p class="note a-small">${x('pForgot')}</p><a class="a-wa" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${waIco}<span><b>${x('pAsk')}</b><small>${CONTACT.waShow}</small></span></a></div>
+  <div class="a-card"><div class="a-logo" role="img" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></div><div class="subtabs a-tabs" role="tablist"><button data-m="reg" role="tab" aria-selected="${reg}" class="${reg ? 'on' : ''}">${x('reg')}</button><button data-m="in" role="tab" aria-selected="${!reg}" class="${reg ? '' : 'on'}">${x('in')}</button></div><p class="note a-hint">${reg ? x('pNew') : x('pHave')}</p><form id="fe-f">${reg ? `<label class="f">${x('name')}<input id="fe-n" autocomplete="name"></label>` : ''}<label class="f">${x('login')}${reg ? `<small>${x('loginH')}</small>` : ''}<input id="fe-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">${x('pass')}${reg ? `<small>${x('passH')}</small>` : ''}<input id="fe-p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label><div class="msg" id="fe-m" aria-live="polite"></div><button class="pri a-go">${reg ? x('pCta') : x('go')}</button></form><p class="note a-small">${x('pForgot')}</p><a class="a-wa" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${waIco}<span><b>${x('pAsk')}</b><small>${CONTACT.waShow}</small></span></a></div>
   <div class="a-feats"><h2>${x('pAll')}</h2><ul>${feats}</ul><p class="a-site">formula_edu.kz</p></div>
   <footer class="a-foot">${CONTACT.insta || CONTACT.tiktok ? `<div class="a-soc"><span>${x('pFollow')}:</span>${CONTACT.insta ? `<a href="https://instagram.com/${CONTACT.insta}" target="_blank" rel="noopener">Instagram</a>` : ''}${CONTACT.tiktok ? `<a href="https://www.tiktok.com/@${CONTACT.tiktok}" target="_blank" rel="noopener">TikTok</a>` : ''}</div>` : ''}<p>© ${new Date().getFullYear()} Formula Education. ${x('pRights')}</p></footer>
 </div>`;
