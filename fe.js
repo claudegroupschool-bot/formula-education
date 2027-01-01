@@ -403,7 +403,7 @@ window.FE_adAcc = async () => {
 };
 
 /* ---------- login screen ---------- */
-const CONTACT = { wa: '77476050323', waShow: '+7 747 605 03 23', insta: 'formula_edu.kz', tiktok: 'formula_edu.kz' };
+const CONTACT = { wa: '77476050323', waShow: '+7 747 605 03 23', insta: 'formula_edu.kz', tiktok: 'formula_edu.kz', youtube: 'FORMULAEDUCATION2027' };
 const waIco = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>';
 function authScreen(mode, jump) {
   const lg = L();
@@ -412,7 +412,7 @@ function authScreen(mode, jump) {
   const reg = mode === 'reg';
   const ic = ['🎬', '📝', '✍️', '🎯', '📚', '🔁', '👩\u200d🏫', '🧭', '🎮'];
   const feats = X[lg].pF.map((f, i) => `<li><span class="ai" aria-hidden="true">${ic[i]}</span><b>${esc(f)}</b><small>${esc(X[lg].pFs[i])}</small></li>`).join('');
-  const soc = [CONTACT.insta && `<a href="https://instagram.com/${CONTACT.insta}" target="_blank" rel="noopener">Instagram</a>`, CONTACT.tiktok && `<a href="https://www.tiktok.com/@${CONTACT.tiktok}" target="_blank" rel="noopener">TikTok</a>`, `<a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean).join('');
+  const soc = [CONTACT.insta && `<a href="https://instagram.com/${CONTACT.insta}" target="_blank" rel="noopener">Instagram</a>`, CONTACT.tiktok && `<a href="https://www.tiktok.com/@${CONTACT.tiktok}" target="_blank" rel="noopener">TikTok</a>`, CONTACT.youtube && `<a href="https://www.youtube.com/@${CONTACT.youtube}" target="_blank" rel="noopener">YouTube</a>`, `<a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean).join('');
   document.getElementById('main').innerHTML = `<div class="lp">
 <section class="lp-hero"><div class="lp-in">
   <nav class="lp-nav"><span class="lp-logo" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></span><span class="lp-nr"><button id="fe-lg" class="lp-lang">${lg === 'kk' ? 'ҚАЗ' : 'РУС'} ↔ ${lg === 'kk' ? 'РУС' : 'ҚАЗ'}</button><button class="lp-btn" data-m="in" data-j="1">${x('in')}</button></span></nav>
