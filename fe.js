@@ -135,6 +135,25 @@ st.textContent = `.pvp canvas,video{-webkit-user-select:none;user-select:none;-w
 .lp-foot{background:var(--dk);color:rgba(255,255,255,.8);padding:34px 0;text-align:center;font-size:14px}
 .lp-foot .lp-in{display:flex;flex-direction:column;align-items:center;gap:14px}.lp-foot p{margin:0}
 .lp-soc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.lp-soc a{color:#fff;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px}.lp-soc a:hover{background:rgba(255,255,255,.1)}
+.lp-sec{background:var(--card);padding:clamp(48px,7vw,84px) 0}.lp-alt{background:var(--soft)}
+.lp-course{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:0 auto}
+.lp-cc{background:var(--soft);border-radius:26px;padding:26px}
+.lp-alt .lp-cc{background:var(--card)}
+.lp-num{display:flex;align-items:center;gap:14px;background:var(--ac2);color:#fff;border-radius:18px;padding:12px 18px;margin-bottom:18px}
+.lp-num b{font:900 38px/1 Inter,sans-serif;opacity:.55}.lp-num span{font:900 clamp(17px,2vw,21px)/1.15 Inter,sans-serif;text-transform:uppercase}
+.lp-ck{list-style:none;margin:0;padding:0;display:grid;gap:10px}.lp-ck li{display:flex;gap:10px;align-items:flex-start;line-height:1.35}.lp-ck svg{flex:none;margin-top:1px}
+.lp-tar{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1040px;margin:0 auto;align-items:stretch}
+.lp-t{position:relative;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:28px 22px 22px;display:flex;flex-direction:column;gap:14px}
+.lp-t.hit{border-color:var(--ac);box-shadow:0 18px 44px rgba(224,86,109,.22)}
+.lp-hit{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--ac);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 14px;white-space:nowrap}
+.lp-t h3{margin:0;font:900 26px/1.1 Inter,sans-serif;text-transform:uppercase;color:var(--ac2);text-align:center}
+.lp-price{margin:0;text-align:center;font-weight:800;font-size:20px;color:var(--mute)}
+.lp-t .lp-ck{flex:1}
+.lp-tbtn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:13px;background:var(--ac2);color:#fff}.lp-t.hit .lp-tbtn{background:var(--ac)}.lp-tbtn:hover{filter:brightness(1.08)}
+.lp-rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1000px;margin:0 auto}
+.lp-rph{aspect-ratio:3/4;border:2px dashed var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--mute);background:var(--soft)}.lp-rph span{font-size:34px;opacity:.6}
+.lp-form{margin-top:0;border-radius:0}.lp-hero+.lp-sec{border-radius:36px 36px 0 0;margin-top:-34px;position:relative}
+@media(max-width:860px){.lp-course,.lp-tar{grid-template-columns:1fr}.lp-tar{max-width:460px;gap:26px}.lp-rev{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.lp-feats li{width:calc((100% - 14px)/2);min-width:0}.lp-nav{padding-left:16px}.lp-lang{padding:6px}}
 @media(max-width:420px){.lp-feats li{padding:14px 10px}.lp-feats small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.lp-cta,.lp-feats li{transition:none}}`;
@@ -405,6 +424,28 @@ window.FE_adAcc = async () => {
 /* ---------- login screen ---------- */
 const CONTACT = { wa: '77476050323', waShow: '+7 747 605 03 23', insta: 'formula_edu.kz', tiktok: 'formula_edu.kz', youtube: 'FORMULAEDUCATION2027' };
 const waIco = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>';
+
+/* landing: course, tariffs, reviews (prices to be filled by the teacher) */
+const LPX = {
+  kk: {
+    cT: 'Негізгі курс', cS: 'Химиядан ҰБТ-ға нөлден бастап толық дайындық',
+    c1: 'Курсқа не кіреді', c1L: ['Химияның барлық тақырыбы ретімен: бейнесабақ пен конспект', 'Әр сабақтан кейін тест пен тапсырма', 'ҰБТ форматындағы сынақ тесттері және рейтинг', 'Оқулықтар мен қосымша материалдар'],
+    c2: 'Ай сайын не аласың', c2L: ['Жаңа сабақтар мен тапсырмалар', 'Қатемен жұмыс: әр қатені талдау', 'Куратордың үлгерімді қадағалауы', 'Қайталауға арналған ойындар'],
+    tT: 'Тарифтер', tS: 'Өзіңе ыңғайлы пакетті таңда',
+    tN: ['Стандарт', 'Про', 'Премиум'], tHit: 'Ең көп таңдалады', tPrice: 'Бағасы жақында', tAsk: 'Бағасын WhatsApp-тан сұрау', tMsg: 'Сәлеметсіз бе! «{t}» пакеті туралы білгім келеді.',
+    tL: [['Видеосабақтар мен конспектілер', 'Тесттер мен тапсырмалар', 'Оқулықтар'], ['Стандарттағының бәрі', 'ҰБТ сұрақтары және сынақ тесттері', 'Қатемен жұмыс', 'Қайталауға арналған ойындар'], ['Продағының бәрі', 'Жеке қадағалаушы куратор', 'Координатор сұрақтарыңа жауап береді']],
+    rT: 'Оқушыларымыздың пікірлері', rS: 'Бізбен дайындалған оқушылар не дейді', rPh: 'Пікір осында болады'
+  },
+  ru: {
+    cT: 'Основной курс', cS: 'Полная подготовка к ЕНТ по химии с нуля',
+    c1: 'Что входит в курс', c1L: ['Все темы химии по порядку: видеоурок и конспект', 'Тест и задание после каждого урока', 'Пробные тесты в формате ЕНТ и рейтинг', 'Учебники и дополнительные материалы'],
+    c2: 'Что ты получаешь каждый месяц', c2L: ['Новые уроки и задания', 'Работа над ошибками: разбор каждой ошибки', 'Куратор следит за успеваемостью', 'Игры для повторения'],
+    tT: 'Тарифы', tS: 'Выбери удобный пакет',
+    tN: ['Стандарт', 'Про', 'Премиум'], tHit: 'Выбирают чаще всего', tPrice: 'Цена скоро', tAsk: 'Узнать цену в WhatsApp', tMsg: 'Здравствуйте! Хочу узнать о пакете «{t}».',
+    tL: [['Видеоуроки и конспекты', 'Тесты и задания', 'Учебники'], ['Всё из Стандарта', 'Вопросы ЕНТ и пробные тесты', 'Работа над ошибками', 'Игры для повторения'], ['Всё из Про', 'Личный куратор', 'Координатор отвечает на вопросы']],
+    rT: 'Отзывы наших учеников', rS: 'Что говорят ученики, которые готовились с нами', rPh: 'Здесь будет отзыв'
+  }
+};
 function authScreen(mode, jump) {
   const lg = L();
   document.documentElement.lang = lg;
@@ -413,6 +454,21 @@ function authScreen(mode, jump) {
   const ic = ['🎬', '📝', '✍️', '🎯', '📚', '🔁', '👩\u200d🏫', '🧭', '🎮'];
   const feats = X[lg].pF.map((f, i) => `<li><span class="ai" aria-hidden="true">${ic[i]}</span><b>${esc(f)}</b><small>${esc(X[lg].pFs[i])}</small></li>`).join('');
   const soc = [CONTACT.insta && `<a href="https://instagram.com/${CONTACT.insta}" target="_blank" rel="noopener">Instagram</a>`, CONTACT.tiktok && `<a href="https://www.tiktok.com/@${CONTACT.tiktok}" target="_blank" rel="noopener">TikTok</a>`, CONTACT.youtube && `<a href="https://www.youtube.com/@${CONTACT.youtube}" target="_blank" rel="noopener">YouTube</a>`, `<a href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean).join('');
+  const P = LPX[lg];
+  const ck = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e0566d"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const li = a => a.map(v => `<li>${ck}<span>${esc(v)}</span></li>`).join('');
+  const extra = `<section class="lp-sec"><div class="lp-in">
+  <h2 class="lp-h2 dark">${P.cT}</h2><p class="lp-sub">${P.cS}</p>
+  <div class="lp-course"><div class="lp-cc"><div class="lp-num"><b>01</b><span>${P.c1}</span></div><ul class="lp-ck">${li(P.c1L)}</ul></div><div class="lp-cc"><div class="lp-num"><b>02</b><span>${P.c2}</span></div><ul class="lp-ck">${li(P.c2L)}</ul></div></div>
+</div></section>
+<section class="lp-sec lp-alt" id="lp-tariffs"><div class="lp-in">
+  <h2 class="lp-h2 dark">${P.tT}</h2><p class="lp-sub">${P.tS}</p>
+  <div class="lp-tar">${P.tN.map((n, i) => `<div class="lp-t${i === 1 ? ' hit' : ''}">${i === 1 ? `<span class="lp-hit">${P.tHit}</span>` : ''}<h3>${n}</h3><p class="lp-price">${P.tPrice}</p><ul class="lp-ck">${li(P.tL[i])}</ul><a class="lp-tbtn" href="https://wa.me/${CONTACT.wa}?text=${encodeURIComponent(P.tMsg.replace('{t}', n))}" target="_blank" rel="noopener">${P.tAsk}</a></div>`).join('')}</div>
+</div></section>
+<section class="lp-sec"><div class="lp-in">
+  <h2 class="lp-h2 dark">${P.rT}</h2><p class="lp-sub">${P.rS}</p>
+  <div class="lp-rev">${[1, 2, 3, 4, 5, 6].map(i => `<div class="lp-rph" data-review="${i}"><span aria-hidden="true">💬</span><small>${P.rPh}</small></div>`).join('')}</div>
+</div></section>`;
   document.getElementById('main').innerHTML = `<div class="lp">
 <section class="lp-hero"><div class="lp-in">
   <nav class="lp-nav"><span class="lp-logo" aria-label="Formula Education"><b>Formula</b><small>EDUCATION</small></span><span class="lp-nr"><button id="fe-lg" class="lp-lang">${lg === 'kk' ? 'ҚАЗ' : 'РУС'} ↔ ${lg === 'kk' ? 'РУС' : 'ҚАЗ'}</button><button class="lp-btn" data-m="in" data-j="1">${x('in')}</button></span></nav>
@@ -422,6 +478,7 @@ function authScreen(mode, jump) {
   <h2 class="lp-h2">${x('hSchool')}</h2>
   <ul class="lp-feats">${feats}</ul>
 </div></section>
+${extra}
 <section class="lp-form" id="lp-form"><div class="lp-in">
   <h2 class="lp-h2 dark">${x('hForm')}</h2><p class="lp-sub">${x('hFormS')}</p>
   <div class="lp-card"><div class="subtabs a-tabs" role="tablist"><button data-m="reg" role="tab" aria-selected="${reg}" class="${reg ? 'on' : ''}">${x('reg')}</button><button data-m="in" role="tab" aria-selected="${!reg}" class="${reg ? '' : 'on'}">${x('in')}</button></div><p class="note a-hint">${reg ? x('pNew') : x('pHave')}</p><form id="fe-f">${reg ? `<label class="f">${x('name')}<input id="fe-n" autocomplete="name"></label>` : ''}<label class="f">${x('login')}${reg ? `<small>${x('loginH')}</small>` : ''}<input id="fe-l" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">${x('pass')}${reg ? `<small>${x('passH')}</small>` : ''}<input id="fe-p" type="password" autocomplete="${reg ? 'new-password' : 'current-password'}"></label><div class="msg" id="fe-m" aria-live="polite"></div><button class="pri a-go">${reg ? x('pCta') : x('go')}</button></form><p class="note a-small">${x('pForgot')}</p><a class="a-wa" href="https://wa.me/${CONTACT.wa}" target="_blank" rel="noopener">${waIco}<span><b>${x('pAsk')}</b><small>${CONTACT.waShow}</small></span></a></div>
