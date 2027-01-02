@@ -1,0 +1,22 @@
+name: Keep database awake
+# Supabase free plan pauses an idle project; a light request every 2 days keeps it active.
+on:
+  schedule:
+    - cron: '17 3 */2 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping Supabase
+        run: |
+          URL=$(grep -o "https://[a-z0-9]*\.supabase\.co" config.js | head -1)
+          KEY=$(grep -o "key: '[^']*'" config.js | cut -d"'" -f2)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/rest/v1/rpc/fe_me" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' \
+            -d '{"tok":"keepalive"}')
+          echo "HTTP $code"
+          case "$code" in 2*|4*) exit 0;; *) exit 1;; esac
